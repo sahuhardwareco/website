@@ -102,6 +102,14 @@
       explore_dept: "Explore",
       view_details: "View Details",
       view_dept: "View Department",
+      sub_enquire_wa: "Enquire on WhatsApp",
+      sub_items_h2: "Items & Materials Covered",
+      sub_apps_h2: "Common Applications",
+      sub_order_h2: "Order or Confirm Availability",
+      sub_details_h2: "Product Details",
+      sub_where_h2: "Where It Is Used",
+      sub_related_kicker: "Related Items",
+      sub_related_h2: "Also Available on Enquiry",
       err_required: "Please enter your name, phone number, and required materials."
     },
     hi: {
@@ -199,6 +207,14 @@
       explore_dept: "देखें",
       view_details: "विवरण देखें",
       view_dept: "विभाग देखें",
+      sub_enquire_wa: "WhatsApp पर पूछें",
+      sub_items_h2: "उपलब्ध सामान और सामग्री",
+      sub_apps_h2: "मुख्य उपयोग",
+      sub_order_h2: "ऑर्डर या उपलब्धता कन्फर्म करें",
+      sub_details_h2: "प्रोडक्ट की जानकारी",
+      sub_where_h2: "उपयोग के स्थान",
+      sub_related_kicker: "अन्य संबंधित उत्पाद",
+      sub_related_h2: "पूछताछ पर यह भी उपलब्ध है",
       err_required: "कृपया अपना नाम, फ़ोन नंबर और ज़रूरी सामान लिखें।"
     }
   };

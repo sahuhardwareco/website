@@ -305,8 +305,8 @@ ${matchingProducts.map((p) => renderProductCard(p, deptById, prefix)).join("\n")
         <p class="subpage-hi">${esc(d.name_hi)}</p>
         <p class="hero-lead">${esc(d.intro_en)}</p>
         <div class="hero-cta-group">
-          <a href="${esc(waUrl(d.name_en))}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">Enquire on WhatsApp</a>
-          <a href="${SAHU_CONFIG.phoneHref}" class="btn btn-outline-light btn-lg">Call ${SAHU_CONFIG.phoneDisplay}</a>
+          <a href="${esc(waUrl(d.name_en))}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" data-i18n="sub_enquire_wa">Enquire on WhatsApp</a>
+          <a href="${SAHU_CONFIG.phoneHref}" class="btn btn-outline-light btn-lg" data-i18n="hero_cta_call">Call ${SAHU_CONFIG.phoneDisplay}</a>
         </div>
       </div>
     </section>
@@ -314,7 +314,7 @@ ${matchingProducts.map((p) => renderProductCard(p, deptById, prefix)).join("\n")
     <section class="section">
       <div class="container detail-grid">
         <article class="detail-box">
-          <h2>Items &amp; Materials Covered</h2>
+          <h2 data-i18n="sub_items_h2">Items &amp; Materials Covered</h2>
           <ul class="detail-list">
             ${d.items_en.map((item) => `<li>${esc(item)}</li>`).join("\n            ")}
           </ul>
@@ -322,7 +322,7 @@ ${matchingProducts.map((p) => renderProductCard(p, deptById, prefix)).join("\n")
         </article>
 
         <article class="detail-box">
-          <h2>Common Applications</h2>
+          <h2 data-i18n="sub_apps_h2">Common Applications</h2>
           <ul class="detail-list">
             ${d.applications_en.map((app) => `<li>${esc(app)}</li>`).join("\n            ")}
           </ul>
@@ -336,7 +336,7 @@ ${matchingProducts.map((p) => renderProductCard(p, deptById, prefix)).join("\n")
     <section class="section">
       <div class="container">
         <div class="contact-panel">
-          <h2>Order or Confirm Availability</h2>
+          <h2 data-i18n="sub_order_h2">Order or Confirm Availability</h2>
           <p class="section-sub">Visit Sahu Hardware &amp; Co., Main Road, Kadamkuan, Patna, Bihar 800003 (9:00 AM - 9:00 PM) or call/WhatsApp +91 ${SAHU_CONFIG.phoneDisplay} to confirm sizes, brands, and rates.</p>
           ${relatedLinks ? `<div class="brand-strip" style="margin-top:16px">${relatedLinks}</div>` : ""}
         </div>
@@ -387,8 +387,8 @@ function generateProductPage(p, deptById) {
     ? `<section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">Related Items</span>
-          <h2>Also Available on Enquiry</h2>
+          <span class="section-kicker" data-i18n="sub_related_kicker">Related Items</span>
+          <h2 data-i18n="sub_related_h2">Also Available on Enquiry</h2>
         </div>
         <div class="products-grid">
 ${related.map((rp) => renderProductCard(rp, deptById, prefix)).join("\n")}
@@ -414,8 +414,8 @@ ${related.map((rp) => renderProductCard(rp, deptById, prefix)).join("\n")}
         <p class="subpage-hi">${esc(p.name_hi)}</p>
         <p class="hero-lead">${esc(p.description_en)}</p>
         <div class="hero-cta-group">
-          <a href="${esc(waUrl(p.name_en + " (" + p.brand + ")"))}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">Ask Price &amp; Availability on WhatsApp</a>
-          <a href="${SAHU_CONFIG.phoneHref}" class="btn btn-outline-light btn-lg">Call ${SAHU_CONFIG.phoneDisplay}</a>
+          <a href="${esc(waUrl(p.name_en + " (" + p.brand + ")"))}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" data-i18n="ask_price">Ask on WhatsApp</a>
+          <a href="${SAHU_CONFIG.phoneHref}" class="btn btn-outline-light btn-lg" data-i18n="hero_cta_call">Call ${SAHU_CONFIG.phoneDisplay}</a>
         </div>
       </div>
     </section>
@@ -423,7 +423,7 @@ ${related.map((rp) => renderProductCard(rp, deptById, prefix)).join("\n")}
     <section class="section">
       <div class="container detail-grid">
         <article class="detail-box">
-          <h2>Product Details</h2>
+          <h2 data-i18n="sub_details_h2">Product Details</h2>
           <dl class="contact-details">
             <div class="detail-row"><dt>Brand / Range</dt><dd>${esc(p.brand)}</dd></div>
             <div class="detail-row"><dt>Department</dt><dd><a href="${prefix}categories/${d.slug}/">${esc(d.name_en)}</a></dd></div>
@@ -433,7 +433,7 @@ ${related.map((rp) => renderProductCard(rp, deptById, prefix)).join("\n")}
         </article>
 
         <article class="detail-box">
-          <h2>Where It Is Used</h2>
+          <h2 data-i18n="sub_where_h2">Where It Is Used</h2>
           <ul class="detail-list">
             ${(p.applications_en || [p.use_en]).map((a) => `<li>${esc(a)}</li>`).join("\n            ")}
           </ul>

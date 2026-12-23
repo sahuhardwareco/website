@@ -716,8 +716,12 @@ textarea {
 .subpage-hero {
   background: linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 65%, #132840 100%);
   color: #ffffff;
-  padding: 24px 0 34px;
+  padding: 24px 0 32px;
   border-bottom: 3px solid var(--gold-500);
+}
+
+.subpage-hero .hero-cta-group {
+  margin-bottom: 0;
 }
 
 .subpage-hero h1 {
