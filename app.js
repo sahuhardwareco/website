@@ -1,5 +1,6 @@
 /* ==========================================================================
-   SAHU HARDWARE & CO - Client Interaction, Bilingual i18n & Safe DOM Rendering
+   SAHU HARDWARE & CO - Progressive Enhancement, Bilingual i18n & Filters
+   Enhances pre-rendered static HTML cards without deleting SEO content.
    ========================================================================== */
 
 (function () {
@@ -98,7 +99,9 @@
       dock_search: "Search",
       dock_call: "Call",
       ask_price: "Ask on WhatsApp",
-      call_short: "Call",
+      explore_dept: "Explore",
+      view_details: "View Details",
+      view_dept: "View Department",
       err_required: "Please enter your name, phone number, and required materials."
     },
     hi: {
@@ -193,24 +196,11 @@
       dock_search: "खोजें",
       dock_call: "कॉल",
       ask_price: "WhatsApp पर पूछें",
-      call_short: "कॉल",
+      explore_dept: "देखें",
+      view_details: "विवरण देखें",
+      view_dept: "विभाग देखें",
       err_required: "कृपया अपना नाम, फ़ोन नंबर और ज़रूरी सामान लिखें।"
     }
-  };
-
-  const ICONS = {
-    paint: '<path d="M19 3H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/><path d="M10 11v4a2 2 0 0 0 2 2h0v4"/>',
-    drop: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
-    trowel: '<path d="M3 21h18"/><path d="M6 17h12l-2-8H8z"/><path d="M12 9V4"/>',
-    pipe: '<path d="M3 9h7v4a2 2 0 0 0 2 2h9"/><path d="M3 13h4a5 5 0 0 0 5 5h9"/>',
-    tap: '<path d="M6 12h10a4 4 0 0 1 4 4v2"/><path d="M11 12V7"/><path d="M8 7h6"/><path d="M6 12H4v3h2"/>',
-    screw: '<path d="M8 4h8l-2 3v11l-2 3-2-3V7z"/><path d="M9 11l6-1"/><path d="M9 15l6-1"/>',
-    sealant: '<path d="M9 3h6l1 4H8z"/><path d="M8 7h8v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/>',
-    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-    lock: '<rect width="14" height="10" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-    bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
-    bricks: '<rect width="18" height="14" x="3" y="5" rx="1"/><path d="M3 12h18"/><path d="M12 5v7"/><path d="M8 12v7"/><path d="M16 12v7"/>',
-    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
   };
 
   let currentLang = "en";
@@ -227,6 +217,9 @@
   const searchInput = document.getElementById("catalogue-search");
   const searchClear = document.getElementById("search-clear");
 
+  const deptMap = new Map((window.SAHU_DEPARTMENTS || []).map((d) => [d.id, d]));
+  const prodMap = new Map((window.SAHU_PRODUCTS || []).map((p) => [p.id, p]));
+
   function buildWhatsAppUrl(itemName) {
     const msg =
       "Hello Sahu Hardware & Co., please share price and availability for: " +
@@ -235,121 +228,91 @@
     return "https://wa.me/" + window.SAHU_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(msg);
   }
 
-  function createEl(tag, className, text) {
-    const el = document.createElement(tag);
-    if (className) el.className = className;
-    if (typeof text === "string") el.textContent = text;
-    return el;
+  function translateStaticCards() {
+    const dict = I18N[currentLang];
+
+    document.querySelectorAll(".dept-card[data-dept-id]").forEach((card) => {
+      const d = deptMap.get(card.getAttribute("data-dept-id"));
+      if (!d) return;
+      const badge = card.querySelector(".dept-badge");
+      const titleLink = card.querySelector("h3 .card-title-link");
+      const desc = card.querySelector(".dept-desc");
+      const tags = card.querySelectorAll(".dept-item-tag");
+      const waBtn = card.querySelector("[data-wa-btn]");
+      const viewBtn = card.querySelector("[data-view-dept]");
+
+      if (badge) badge.textContent = currentLang === "hi" ? d.badge_hi : d.badge_en;
+      if (titleLink) titleLink.textContent = currentLang === "hi" ? d.name_hi : d.name_en;
+      if (desc) desc.textContent = currentLang === "hi" ? d.desc_hi : d.desc_en;
+      const itemsList = currentLang === "hi" ? d.items_hi : d.items_en;
+      tags.forEach((tag, idx) => {
+        if (itemsList && itemsList[idx]) tag.textContent = itemsList[idx];
+      });
+      if (waBtn) waBtn.textContent = dict.ask_price;
+      if (viewBtn) viewBtn.textContent = dict.explore_dept;
+    });
+
+    document.querySelectorAll(".product-card[data-product-id]").forEach((card) => {
+      const p = prodMap.get(card.getAttribute("data-product-id"));
+      if (!p) return;
+      const titleLink = card.querySelector("h3 .card-title-link");
+      const use = card.querySelector(".product-use");
+      const spec = card.querySelector(".product-spec");
+      const waBtn = card.querySelector("[data-wa-btn]");
+      const detailBtn = card.querySelector("[data-detail-link]");
+
+      if (titleLink) titleLink.textContent = currentLang === "hi" ? p.name_hi : p.name_en;
+      if (use) use.textContent = currentLang === "hi" ? p.use_hi : p.use_en;
+      if (spec) spec.textContent = currentLang === "hi" ? p.spec_hi : p.spec_en;
+      if (waBtn) waBtn.textContent = dict.ask_price;
+      if (detailBtn) detailBtn.textContent = p.hasPage ? dict.view_details : dict.view_dept;
+    });
   }
 
-  function renderDepartments() {
-    const dict = I18N[currentLang];
+  function filterStaticDepartments() {
+    if (!deptGrid) return;
     const q = currentQuery.trim().toLowerCase();
-    const list = window.SAHU_DEPARTMENTS.filter((d) => {
-      const groupOk = currentFilter === "all" || d.group === currentFilter;
-      if (!groupOk) return false;
-      if (!q) return true;
-      const haystack = [
-        d.name_en,
-        d.name_hi,
-        d.desc_en,
-        d.desc_hi,
-        (d.items_en || []).join(" "),
-        (d.items_hi || []).join(" "),
-        d.brands.join(" "),
-        d.keywords
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(q);
+    let visibleCount = 0;
+
+    deptGrid.querySelectorAll(".dept-card[data-dept-id]").forEach((card) => {
+      const group = card.getAttribute("data-group");
+      const searchStr = card.getAttribute("data-search") || card.textContent.toLowerCase();
+      const match = (currentFilter === "all" || group === currentFilter) && (!q || searchStr.includes(q));
+      card.hidden = !match;
+      if (match) visibleCount++;
     });
 
-    deptGrid.replaceChildren();
-
-    list.forEach((d) => {
-      const card = createEl("article", "dept-card" + (d.priority ? " is-priority" : ""));
-
-      const top = createEl("div", "dept-top");
-      const iconBox = createEl("div", "dept-icon-box");
-      iconBox.setAttribute("aria-hidden", "true");
-      iconBox.innerHTML = '<svg viewBox="0 0 24 24">' + (ICONS[d.icon] || ICONS.wrench) + "</svg>";
-      const badge = createEl("span", "dept-badge", currentLang === "hi" ? d.badge_hi : d.badge_en);
-      top.append(iconBox, badge);
-
-      const body = createEl("div");
-      const title = createEl("h3", "", currentLang === "hi" ? d.name_hi : d.name_en);
-      const desc = createEl("p", "dept-desc", currentLang === "hi" ? d.desc_hi : d.desc_en);
-      body.append(title, desc);
-
-      const itemsList = currentLang === "hi" ? d.items_hi : d.items_en;
-      if (itemsList && itemsList.length > 0) {
-        const itemsWrap = createEl("div", "dept-items");
-        itemsList.forEach((itemLabel) => {
-          itemsWrap.appendChild(createEl("span", "dept-item-tag", itemLabel));
-        });
-        body.appendChild(itemsWrap);
+    if (emptyBox) {
+      emptyBox.hidden = visibleCount > 0;
+      if (visibleCount === 0 && emptyWaLink) {
+        emptyWaLink.href = buildWhatsAppUrl(currentQuery.trim() || "Hardware / Paint Item");
       }
-
-      const brandsLine = createEl("div", "dept-brands", d.brands.join(" · "));
-
-      const actions = createEl("div", "dept-actions");
-      const waBtn = createEl("a", "btn btn-whatsapp", dict.ask_price);
-      waBtn.href = buildWhatsAppUrl(d.name_en);
-      waBtn.target = "_blank";
-      waBtn.rel = "noopener noreferrer";
-
-      const callBtn = createEl("a", "btn btn-outline-dark", dict.call_short);
-      callBtn.href = window.SAHU_CONFIG.phoneHref;
-      actions.append(waBtn, callBtn);
-
-      card.append(top, body, brandsLine, actions);
-      deptGrid.appendChild(card);
-    });
-
-    const hasDepts = list.length > 0;
-    emptyBox.hidden = hasDepts;
-    if (!hasDepts) {
-      emptyWaLink.href = buildWhatsAppUrl(currentQuery.trim() || "Hardware / Paint Item");
     }
   }
 
-  function renderProducts() {
-    const dict = I18N[currentLang];
+  function filterStaticProducts() {
+    if (!prodGrid) return;
     const q = currentQuery.trim().toLowerCase();
-    const list = window.SAHU_PRODUCTS.filter((p) => {
-      const groupOk = currentFilter === "all" || p.group === currentFilter;
-      if (!groupOk) return false;
-      const brandOk = currentBrand === "all" || p.brand === currentBrand;
-      if (!brandOk) return false;
-      if (!q) return true;
-      const haystack = [p.brand, p.name_en, p.name_hi, p.use_en, p.use_hi, p.keywords].join(" ").toLowerCase();
-      return haystack.includes(q);
+    let visibleCount = 0;
+
+    prodGrid.querySelectorAll(".product-card[data-product-id]").forEach((card) => {
+      const group = card.getAttribute("data-group");
+      const brand = card.getAttribute("data-brand");
+      const searchStr = card.getAttribute("data-search") || card.textContent.toLowerCase();
+      const match =
+        (currentFilter === "all" || group === currentFilter) &&
+        (currentBrand === "all" || brand === currentBrand) &&
+        (!q || searchStr.includes(q));
+      card.hidden = !match;
+      if (match) visibleCount++;
     });
 
-    prodGrid.replaceChildren();
-    list.forEach((p) => {
-      const card = createEl("article", "product-card");
-      const info = createEl("div");
-      const brand = createEl("div", "product-brand", p.brand);
-      const title = createEl("h3", "", currentLang === "hi" ? p.name_hi : p.name_en);
-      const use = createEl("p", "product-use", currentLang === "hi" ? p.use_hi : p.use_en);
-      const spec = createEl("p", "product-spec", currentLang === "hi" ? p.spec_hi : p.spec_en);
-      info.append(brand, title, use, spec);
-
-      const waBtn = createEl("a", "btn btn-whatsapp", dict.ask_price);
-      waBtn.href = buildWhatsAppUrl(p.name_en + " (" + p.brand + ")");
-      waBtn.target = "_blank";
-      waBtn.rel = "noopener noreferrer";
-
-      card.append(info, waBtn);
-      prodGrid.appendChild(card);
-    });
-
-    const hasProds = list.length > 0;
-    prodEmptyBox.hidden = hasProds;
-    if (!hasProds) {
-      const term = currentBrand !== "all" ? currentBrand : currentQuery.trim() || "Hardware / Paint Item";
-      prodEmptyWaLink.href = buildWhatsAppUrl(term);
+    if (prodEmptyBox) {
+      prodEmptyBox.hidden = visibleCount > 0;
+      if (visibleCount === 0 && prodEmptyWaLink) {
+        const term = currentBrand !== "all" ? currentBrand : currentQuery.trim() || "Hardware / Paint Item";
+        prodEmptyWaLink.href = buildWhatsAppUrl(term);
+      }
     }
   }
 
@@ -380,8 +343,7 @@
       } catch (_) {}
     }
 
-    renderDepartments();
-    renderProducts();
+    translateStaticCards();
   }
 
   // Language switcher
@@ -402,18 +364,18 @@
       pill.classList.toggle("is-active", active);
       pill.setAttribute("aria-selected", String(active));
     });
-    renderDepartments();
-    renderProducts();
+    filterStaticDepartments();
+    filterStaticProducts();
   }
 
-  function setBrand(brandKey, shouldRender = true) {
+  function setBrand(brandKey, shouldFilter = true) {
     currentBrand = brandKey || "all";
-    document.querySelectorAll(".brand-chip").forEach((chip) => {
+    document.querySelectorAll(".brand-chip[data-brand]").forEach((chip) => {
       const active = chip.getAttribute("data-brand") === currentBrand;
       chip.classList.toggle("is-active", active);
       chip.setAttribute("aria-pressed", String(active));
     });
-    if (shouldRender) {
+    if (shouldFilter) {
       if (currentBrand !== "all" && currentFilter !== "all") {
         currentFilter = "all";
         document.querySelectorAll(".filter-pill").forEach((pill) => {
@@ -421,17 +383,47 @@
           pill.classList.toggle("is-active", active);
           pill.setAttribute("aria-selected", String(active));
         });
-        renderDepartments();
+        filterStaticDepartments();
       }
-      renderProducts();
+      filterStaticProducts();
     }
   }
 
-  document.querySelectorAll(".brand-chip").forEach((chip) => {
+  document.querySelectorAll(".brand-chip[data-brand]").forEach((chip) => {
     chip.addEventListener("click", () => {
       setBrand(chip.getAttribute("data-brand"));
     });
   });
+
+  document.querySelectorAll(".filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      setFilter(pill.getAttribute("data-filter"));
+    });
+  });
+
+  document.querySelectorAll("[data-jump-filter]").forEach((link) => {
+    link.addEventListener("click", () => {
+      setFilter(link.getAttribute("data-jump-filter"));
+    });
+  });
+
+  if (searchInput && searchClear) {
+    searchInput.addEventListener("input", () => {
+      currentQuery = searchInput.value;
+      searchClear.hidden = currentQuery.length === 0;
+      filterStaticDepartments();
+      filterStaticProducts();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      currentQuery = "";
+      searchClear.hidden = true;
+      filterStaticDepartments();
+      filterStaticProducts();
+      searchInput.focus();
+    });
+  }
 
   // Mobile dock active state on click & scroll
   function setDockActive(key) {
@@ -439,13 +431,22 @@
       el.classList.toggle("is-active", el.getAttribute("data-dock") === key);
     });
   }
-  setDockActive("home");
+
   document.querySelectorAll(".mobile-dock .dock-item[data-dock]").forEach((el) => {
     el.addEventListener("click", () => setDockActive(el.getAttribute("data-dock")));
   });
-  if ("IntersectionObserver" in window) {
+
+  const dockSearch = document.getElementById("dock-search-btn");
+  if (dockSearch && searchInput) {
+    dockSearch.addEventListener("click", () => {
+      setTimeout(() => searchInput.focus({ preventScroll: true }), 260);
+    });
+  }
+
+  if ("IntersectionObserver" in window && deptGrid) {
     const heroEl = document.getElementById("top");
     const prodEl = document.getElementById("products");
+    setDockActive("home");
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -460,81 +461,42 @@
     if (prodEl) obs.observe(prodEl);
   }
 
-  document.querySelectorAll(".filter-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      setFilter(pill.getAttribute("data-filter"));
-    });
-  });
-
-  document.querySelectorAll("[data-jump-filter]").forEach((link) => {
-    link.addEventListener("click", () => {
-      setFilter(link.getAttribute("data-jump-filter"));
-    });
-  });
-
-  // Live search
-  searchInput.addEventListener("input", () => {
-    currentQuery = searchInput.value;
-    searchClear.hidden = currentQuery.length === 0;
-    renderDepartments();
-    renderProducts();
-  });
-
-  searchClear.addEventListener("click", () => {
-    searchInput.value = "";
-    currentQuery = "";
-    searchClear.hidden = true;
-    renderDepartments();
-    renderProducts();
-    searchInput.focus();
-  });
-
-  // Mobile dock search focuses the search box smoothly
-  const dockSearch = document.getElementById("dock-search-btn");
-  if (dockSearch) {
-    dockSearch.addEventListener("click", () => {
-      setTimeout(() => searchInput.focus({ preventScroll: true }), 260);
-    });
-  }
-
   // Bulk enquiry form -> WhatsApp
   const bulkForm = document.getElementById("bulk-form");
   const bulkError = document.getElementById("bulk-error");
 
-  function getBulkPayload() {
-    const name = document.getElementById("bulk-name").value.trim();
-    const phone = document.getElementById("bulk-phone").value.trim();
-    const company = document.getElementById("bulk-company").value.trim();
-    const location = document.getElementById("bulk-location").value.trim();
-    const items = document.getElementById("bulk-items").value.trim();
+  if (bulkForm && bulkError) {
+    bulkForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("bulk-name").value.trim();
+      const phone = document.getElementById("bulk-phone").value.trim();
+      const company = document.getElementById("bulk-company").value.trim();
+      const location = document.getElementById("bulk-location").value.trim();
+      const items = document.getElementById("bulk-items").value.trim();
 
-    if (!name || !phone || !items) {
-      bulkError.textContent = I18N[currentLang].err_required;
-      bulkError.hidden = false;
-      return null;
-    }
+      if (!name || !phone || !items) {
+        bulkError.textContent = I18N[currentLang].err_required;
+        bulkError.hidden = false;
+        return;
+      }
 
-    bulkError.hidden = true;
-    return [
-      "Bulk / Material Enquiry - Sahu Hardware & Co.",
-      "Name: " + name,
-      "Phone: " + phone,
-      company ? "Company/Project: " + company : null,
-      location ? "Site Location: " + location : null,
-      "Materials:\n" + items,
-      "\nPlease share price, availability, and on-site delivery details."
-    ]
-      .filter(Boolean)
-      .join("\n");
+      bulkError.hidden = true;
+      const message = [
+        "Bulk / Material Enquiry - Sahu Hardware & Co.",
+        "Name: " + name,
+        "Phone: " + phone,
+        company ? "Company/Project: " + company : null,
+        location ? "Site Location: " + location : null,
+        "Materials:\n" + items,
+        "\nPlease share price, availability, and on-site delivery details."
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const url = "https://wa.me/" + window.SAHU_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
   }
-
-  bulkForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const message = getBulkPayload();
-    if (!message) return;
-    const url = "https://wa.me/" + window.SAHU_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(message);
-    window.open(url, "_blank", "noopener,noreferrer");
-  });
 
   // Init language from storage
   let savedLang = "en";
