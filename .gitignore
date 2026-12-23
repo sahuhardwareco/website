@@ -1,0 +1,19 @@
+# Internal planning & reference documents (kept local only)
+background.md
+concept.md
+logodetails.md
+Myrecipie.md
+plan.md
+
+# Raw unoptimized source assets (optimized copies live in assets/)
+horizontal.png
+rounded icon.png
+rounded icon.svg
+WhatsApp Image 2026-12-23 at 8.50.41 PM.jpeg
+
+# Local test / OS / editor artifacts
+.DS_Store
+Thumbs.db
+test_*.py
+test_*.mjs
+*.log

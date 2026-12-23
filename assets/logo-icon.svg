@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Sahu Hardware &amp; Co. icon</title>
+  <desc id="desc">A gold house roof, colorful paint strokes and paintbrush on a deep navy circular background.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b8"/><stop offset=".42" stop-color="#dba94d"/><stop offset="1" stop-color="#9c6723"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2=".4">
+      <stop offset="0" stop-color="#e94326"/><stop offset=".55" stop-color="#ff9c16"/><stop offset="1" stop-color="#ffd34d"/>
+    </linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0879b9"/><stop offset="1" stop-color="#53d4e8"/>
+    </linearGradient>
+    <radialGradient id="bg" cx=".45" cy=".35" r=".8">
+      <stop offset="0" stop-color="#142b45"/><stop offset="1" stop-color="#06111f"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+      <feOffset dy="4" result="off"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="245" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="232" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <!-- house roof and chimney -->
+    <path d="M120 253 L256 132 L392 253 L256 174 Z" fill="url(#gold)" opacity=".98"/>
+    <path d="M339 172 L339 126 L370 126 L370 200" fill="url(#gold)"/>
+    <!-- four-pane window -->
+    <g fill="url(#gold)">
+      <rect x="237" y="204" width="25" height="25" rx="1"/>
+      <rect x="270" y="204" width="25" height="25" rx="1"/>
+      <rect x="237" y="237" width="25" height="25" rx="1"/>
+      <rect x="270" y="237" width="25" height="25" rx="1"/>
+    </g>
+    <!-- flowing paint strokes -->
+    <path d="M190 197 C112 170 70 220 94 262 C115 300 194 286 202 332 C207 364 172 394 125 416 C174 397 238 355 229 309 C219 263 143 276 127 245 C111 215 146 195 190 197Z" fill="url(#warm)"/>
+    <path d="M207 369 C254 320 311 287 365 307 C338 274 286 274 248 298 C225 313 211 340 207 369Z" fill="url(#cool)"/>
+    <path d="M229 369 C273 335 324 324 367 340 C331 309 276 318 229 369Z" fill="url(#warm)"/>
+    <!-- paintbrush -->
+    <g transform="translate(361 288) rotate(43)">
+      <path d="M-7 -78 Q0 -88 7 -78 L13 -17 L-13 -17 Z" fill="url(#gold)"/>
+      <path d="M-13 -13 L13 -13 L12 7 Q0 22 -12 7Z" fill="url(#gold)"/>
+      <path d="M-12 8 Q0 19 12 8 L9 29 Q0 45 -9 29Z" fill="#e9b64f"/>
+      <path d="M-8 29 Q0 42 8 29 L5 48 Q0 58 -5 48Z" fill="url(#gold)"/>
+      <path d="M-14 -23 L14 -23" stroke="#071321" stroke-width="5"/>
+    </g>
+  </g>
+</svg>

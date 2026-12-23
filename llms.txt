@@ -1,0 +1,32 @@
+# Sahu Hardware & Co. (साहू हार्डवेयर & क.)
+
+> Established in 1935, Sahu Hardware & Co. is a local hardware, paint, plumbing, and building-materials store in Kadamkuan, Patna, Bihar, serving homeowners, contractors, painters, and builders.
+
+## Core Information
+- **Business Name:** Sahu Hardware & Co. (साहू हार्डवेयर & क.)
+- **Established:** 1935
+- **Address:** Shop No., Sahu Hardware & Co., THAN. 137, Ward No. 38, Circle, Holding No. 1, Main Road, Kadamkuan, Patna, Bihar 800003, India
+- **Phone & WhatsApp:** +91 8340652336
+- **Email:** sahuhardwareco@gmail.com
+- **GSTIN:** 10AIMPK4019M1ZB
+- **Hours:** Approx. 9:00 AM – 9:00 PM (confirm by call/WhatsApp before visiting)
+- **Website:** https://sahuhardwareco.github.io/website/
+
+## Primary Departments
+- **Paints & Painting Supplies:** Berger Paints (Silk, Glamour, WeatherCoat, XP Advanced), Dulux (Velvet Touch & emulsions), Kansai Nerolac, brushes, rollers, primers.
+- **Waterproofing & Construction Chemicals:** Dr. Fixit / Pidilite (Pidiproof LW+), waterproofing compounds.
+- **Wall Putty & Surface Prep:** Birla White WallCare Putty, JK Wall Putty, primers.
+- **Plumbing & Sanitaryware:** PVC, CPVC, UPVC pipes, elbows, tees, valves, brass/GI fittings, bathroom taps, bib cocks, showers, basins, and drains.
+
+## Additional Departments (Available on Enquiry & Bulk Order)
+- Nails, Screws & Fasteners
+- Hand Tools & Power Tools
+- Adhesives, Sealants & Tapes
+- Electrical Supplies
+- Locks, Hinges & Door Fittings
+- Cement & Masonry Materials
+- Furniture Hardware & Safety Equipment
+
+## Optional
+- [Full Reference & Q&A](https://sahuhardwareco.github.io/website/llms-full.txt)
+- [Developer](https://karanveersingh05.github.io/links.to.me/)
