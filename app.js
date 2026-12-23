@@ -43,6 +43,7 @@
       empty_title: "Can't find it? Ask us on WhatsApp.",
       empty_sub: "Send us the item name or photo on WhatsApp and we will check availability for you.",
       empty_cta: "Ask on WhatsApp",
+      brand_all: "All Brands",
       prod_kicker: "Key Brands & Everyday Items",
       prod_title: "Popular Products & Brands",
       prod_sub: "Tap any item to ask for today's rate, available pack sizes, or stock on WhatsApp.",
@@ -136,6 +137,7 @@
       empty_title: "सामान नहीं मिला? WhatsApp पर पूछें।",
       empty_sub: "सामान का नाम या फोटो WhatsApp पर भेजें, हम उपलब्धता की जानकारी देंगे।",
       empty_cta: "WhatsApp पर पूछें",
+      brand_all: "सभी ब्रांड",
       prod_kicker: "प्रमुख ब्रांड और रोज़मर्रा के उत्पाद",
       prod_title: "लोकप्रिय उत्पाद और ब्रांड्स",
       prod_sub: "रेट, पैक साइज या उपलब्धता जानने के लिए किसी भी आइटम पर टैप करें।",
@@ -211,12 +213,15 @@
 
   let currentLang = "en";
   let currentFilter = "all";
+  let currentBrand = "all";
   let currentQuery = "";
 
   const deptGrid = document.getElementById("departments-grid");
   const prodGrid = document.getElementById("products-grid");
   const emptyBox = document.getElementById("catalogue-empty");
   const emptyWaLink = document.getElementById("empty-wa-link");
+  const prodEmptyBox = document.getElementById("products-empty");
+  const prodEmptyWaLink = document.getElementById("products-empty-wa");
   const searchInput = document.getElementById("catalogue-search");
   const searchClear = document.getElementById("search-clear");
 
@@ -294,15 +299,15 @@
     const list = window.SAHU_PRODUCTS.filter((p) => {
       const groupOk = currentFilter === "all" || p.group === currentFilter;
       if (!groupOk) return false;
+      const brandOk = currentBrand === "all" || p.brand === currentBrand;
+      if (!brandOk) return false;
       if (!q) return true;
       const haystack = [p.brand, p.name_en, p.name_hi, p.use_en, p.use_hi, p.keywords].join(" ").toLowerCase();
       return haystack.includes(q);
     });
 
     prodGrid.replaceChildren();
-    const itemsToShow = list.length > 0 ? list : window.SAHU_PRODUCTS.slice(0, 6);
-
-    itemsToShow.forEach((p) => {
+    list.forEach((p) => {
       const card = createEl("article", "product-card");
       const info = createEl("div");
       const brand = createEl("div", "product-brand", p.brand);
@@ -319,6 +324,13 @@
       card.append(info, waBtn);
       prodGrid.appendChild(card);
     });
+
+    const hasProds = list.length > 0;
+    prodEmptyBox.hidden = hasProds;
+    if (!hasProds) {
+      const term = currentBrand !== "all" ? currentBrand : currentQuery.trim() || "Hardware / Paint Item";
+      prodEmptyWaLink.href = buildWhatsAppUrl(term);
+    }
   }
 
   function applyLanguage(lang, save) {
@@ -362,6 +374,9 @@
   // Category filter pills
   function setFilter(filterKey) {
     currentFilter = filterKey || "all";
+    if (currentFilter !== "all") {
+      setBrand("all", false);
+    }
     document.querySelectorAll(".filter-pill").forEach((pill) => {
       const active = pill.getAttribute("data-filter") === currentFilter;
       pill.classList.toggle("is-active", active);
@@ -369,6 +384,60 @@
     });
     renderDepartments();
     renderProducts();
+  }
+
+  function setBrand(brandKey, shouldRender = true) {
+    currentBrand = brandKey || "all";
+    document.querySelectorAll(".brand-chip").forEach((chip) => {
+      const active = chip.getAttribute("data-brand") === currentBrand;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", String(active));
+    });
+    if (shouldRender) {
+      if (currentBrand !== "all" && currentFilter !== "all") {
+        currentFilter = "all";
+        document.querySelectorAll(".filter-pill").forEach((pill) => {
+          const active = pill.getAttribute("data-filter") === "all";
+          pill.classList.toggle("is-active", active);
+          pill.setAttribute("aria-selected", String(active));
+        });
+        renderDepartments();
+      }
+      renderProducts();
+    }
+  }
+
+  document.querySelectorAll(".brand-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      setBrand(chip.getAttribute("data-brand"));
+    });
+  });
+
+  // Mobile dock active state on click & scroll
+  function setDockActive(key) {
+    document.querySelectorAll(".mobile-dock .dock-item[data-dock]").forEach((el) => {
+      el.classList.toggle("is-active", el.getAttribute("data-dock") === key);
+    });
+  }
+  setDockActive("home");
+  document.querySelectorAll(".mobile-dock .dock-item[data-dock]").forEach((el) => {
+    el.addEventListener("click", () => setDockActive(el.getAttribute("data-dock")));
+  });
+  if ("IntersectionObserver" in window) {
+    const heroEl = document.getElementById("top");
+    const prodEl = document.getElementById("products");
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          if (entry.target === heroEl) setDockActive("home");
+          else if (entry.target === prodEl) setDockActive("products");
+        });
+      },
+      { threshold: 0.25 }
+    );
+    if (heroEl) obs.observe(heroEl);
+    if (prodEl) obs.observe(prodEl);
   }
 
   document.querySelectorAll(".filter-pill").forEach((pill) => {

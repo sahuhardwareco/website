@@ -235,16 +235,25 @@
         </div>
 
         <!-- Confirmed Brand Strip -->
-        <div class="brand-strip" aria-label="Identified paint and waterproofing brands">
-          <span class="brand-chip">Berger Paints</span>
-          <span class="brand-chip">Dulux</span>
-          <span class="brand-chip">Kansai Nerolac</span>
-          <span class="brand-chip">Dr. Fixit (Pidilite)</span>
-          <span class="brand-chip">Birla White Putty</span>
-          <span class="brand-chip">JK Wall Putty</span>
+        <div class="brand-strip" role="group" aria-label="Filter by identified brand">
+          <button type="button" class="brand-chip is-active" data-brand="all" aria-pressed="true" data-i18n="brand_all">All Brands</button>
+          <button type="button" class="brand-chip" data-brand="Berger Paints" aria-pressed="false">Berger Paints</button>
+          <button type="button" class="brand-chip" data-brand="Dulux" aria-pressed="false">Dulux</button>
+          <button type="button" class="brand-chip" data-brand="Kansai Nerolac" aria-pressed="false">Kansai Nerolac</button>
+          <button type="button" class="brand-chip" data-brand="Dr. Fixit / Pidilite" aria-pressed="false">Dr. Fixit (Pidilite)</button>
+          <button type="button" class="brand-chip" data-brand="Birla White" aria-pressed="false">Birla White Putty</button>
+          <button type="button" class="brand-chip" data-brand="JK Wall Putty" aria-pressed="false">JK Wall Putty</button>
         </div>
 
         <div id="products-grid" class="products-grid"></div>
+
+        <div id="products-empty" class="empty-state" hidden>
+          <p class="empty-title" data-i18n="empty_title">Can't find it? Ask us on WhatsApp.</p>
+          <p class="empty-sub" data-i18n="empty_sub">Send us the item name or photo on WhatsApp and we will check availability for you.</p>
+          <a id="products-empty-wa" href="https://wa.me/918340652336" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <span data-i18n="empty_cta">Ask on WhatsApp</span>
+          </a>
+        </div>
       </div>
     </section>
 
