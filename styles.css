@@ -81,6 +81,15 @@ textarea {
   color: inherit;
 }
 
+button,
+a {
+  touch-action: manipulation;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 3px solid var(--gold-500);
   outline-offset: 2px;
@@ -555,6 +564,13 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.filter-status {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cobalt-600);
 }
 
 .filter-pill {

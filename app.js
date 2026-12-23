@@ -232,6 +232,7 @@
   const prodEmptyWaLink = document.getElementById("products-empty-wa");
   const searchInput = document.getElementById("catalogue-search");
   const searchClear = document.getElementById("search-clear");
+  const filterStatus = document.getElementById("filter-status");
 
   const deptMap = new Map((window.SAHU_DEPARTMENTS || []).map((d) => [d.id, d]));
   const prodMap = new Map((window.SAHU_PRODUCTS || []).map((p) => [p.id, p]));
@@ -304,6 +305,19 @@
         emptyWaLink.href = buildWhatsAppUrl(currentQuery.trim() || "Hardware / Paint Item");
       }
     }
+
+    if (filterStatus) {
+      const isFiltered = currentFilter !== "all" || q.length > 0;
+      if (isFiltered) {
+        filterStatus.textContent =
+          currentLang === "hi"
+            ? visibleCount + " विभाग मिले"
+            : "Showing " + visibleCount + " of 12 departments";
+        filterStatus.hidden = false;
+      } else {
+        filterStatus.hidden = true;
+      }
+    }
   }
 
   function filterStaticProducts() {
@@ -360,6 +374,8 @@
     }
 
     translateStaticCards();
+    filterStaticDepartments();
+    filterStaticProducts();
   }
 
   // Language switcher
@@ -424,19 +440,25 @@
   });
 
   if (searchInput && searchClear) {
-    searchInput.addEventListener("input", () => {
+    const syncSearch = () => {
       currentQuery = searchInput.value;
       searchClear.hidden = currentQuery.length === 0;
       filterStaticDepartments();
       filterStaticProducts();
+    };
+
+    searchInput.addEventListener("input", syncSearch);
+    searchInput.addEventListener("search", syncSearch);
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        searchInput.blur();
+      }
     });
 
     searchClear.addEventListener("click", () => {
       searchInput.value = "";
-      currentQuery = "";
-      searchClear.hidden = true;
-      filterStaticDepartments();
-      filterStaticProducts();
+      syncSearch();
       searchInput.focus();
     });
   }
