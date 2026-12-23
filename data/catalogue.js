@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAHU HARDWARE & CO — Structured Product & Department Catalogue
+   SAHU HARDWARE & CO - Structured Product & Department Catalogue
    Edit this file to update departments, brands, products, or photo paths
    without touching page layout code.
    ========================================================================== */
@@ -8,7 +8,6 @@ window.SAHU_CONFIG = {
   phoneDisplay: "8340652336",
   phoneHref: "tel:+918340652336",
   whatsappNumber: "918340652336",
-  email: "sahuhardwareco@gmail.com",
   gstin: "10AIMPK4019M1ZB",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sahu+Hardware+%26+Co.+Kadamkuan+Patna+Bihar+800003"
 };
@@ -28,10 +27,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "प्रमुख विभाग",
     name_en: "Paints & Painting Supplies",
     name_hi: "पेंट और पेंटिंग का सामान",
-    desc_en: "Interior & exterior emulsions, enamels, primers, brushes, rollers, and thinners.",
-    desc_hi: "इंटीरियर और एक्सटीरियर पेंट, इनेमल, प्राइमर, ब्रश, रोलर और थिनर।",
+    desc_en: "Interior & exterior emulsions, distemper, enamel, wood/metal primers, brushes, rollers, spray paints, and thinners.",
+    desc_hi: "इंटीरियर व एक्सटीरियर पेंट, डिस्टेंपर, इनेमल, प्राइमर, ब्रश, रोलर, स्प्रे पेंट और थिनर।",
+    items_en: ["Interior & Exterior Emulsions", "Enamel & Distemper", "Wall & Metal Primers", "Brushes, Rollers & Trays", "Turpentine & Thinners"],
+    items_hi: ["इंटीरियर व एक्सटीरियर इमल्शन", "इनेमल और डिस्टेंपर", "दीवार व मेटल प्राइमर", "ब्रश, रोलर और ट्रे", "तारपीन तेल और थिनर"],
     brands: ["Berger Paints", "Dulux", "Kansai Nerolac"],
-    keywords: "paint emulsion primer enamel brush roller berger dulux nerolac पेंट रंग ब्रश प्राइमर"
+    keywords: "paint emulsion primer enamel distemper brush roller spray thinner berger dulux nerolac पेंट रंग ब्रश प्राइमर डिस्टेंपर"
   },
   {
     id: "waterproofing",
@@ -42,10 +43,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "प्रमुख विभाग",
     name_en: "Waterproofing & Chemicals",
     name_hi: "वॉटरप्रूफिंग और केमिकल्स",
-    desc_en: "Roof, wall, and bathroom waterproofing compounds and construction chemicals.",
-    desc_hi: "छत, दीवार और बाथरूम के लिए वॉटरप्रूफिंग केमिकल और कंपाउंड।",
+    desc_en: "Roof, terrace, damp-wall, and bathroom waterproofing liquids, crack fillers, and concrete admixtures.",
+    desc_hi: "छत, सीलन वाली दीवार और बाथरूम के लिए वॉटरप्रूफिंग लिक्विड, क्रैक फिलर और एडमिक्सचर।",
+    items_en: ["Liquid Waterproofing (LW+)", "Terrace & Roof Coatings", "Damp-Proof Sealers", "Crack Fillers & Admixtures"],
+    items_hi: ["लिक्विड वॉटरप्रूफिंग (LW+)", "छत और टेरेस कोटिंग", "सीलन रोधी सीलर", "क्रैक फिलर और एडमिक्सचर"],
     brands: ["Dr. Fixit / Pidilite"],
-    keywords: "waterproofing dampness leakage dr fixit pidiproof chemical सीलन वॉटरप्रूफिंग"
+    keywords: "waterproofing dampness leakage terrace roof crack filler dr fixit pidiproof chemical सीलन वॉटरप्रूफिंग"
   },
   {
     id: "putty",
@@ -56,10 +59,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "प्रमुख विभाग",
     name_en: "Wall Putty & Surface Prep",
     name_hi: "वॉल पुट्टी और प्राइमर",
-    desc_en: "White cement wall putty, primers, sandpaper, and surface preparation materials.",
-    desc_hi: "वॉल पुट्टी, प्राइमर, रेगमाल (सैंडपेपर) और दीवार तैयार करने का सामान।",
+    desc_en: "White cement wall putty, acrylic putty, POP, sandpaper, emery sheets, putty blades, and scrapers.",
+    desc_hi: "सफेद सीमेंट वॉल पुट्टी, एक्रिलिक पुट्टी, पीओपी, रेगमाल (सैंडपेपर), पुट्टी ब्लेड और स्क्रैपर।",
+    items_en: ["White Cement Wall Putty", "Plaster of Paris (POP)", "Sandpaper & Emery Paper", "Putty Blades & Scrapers"],
+    items_hi: ["व्हाइट सीमेंट वॉल पुट्टी", "प्लास्टर ऑफ पेरिस (POP)", "रेगमाल और एमरी पेपर", "पुट्टी पत्ती और स्क्रैपर"],
     brands: ["Birla White", "JK Wall Putty"],
-    keywords: "putty wallcare birla jk primer sandpaper pop पुट्टी दीवार प्राइमर"
+    keywords: "putty wallcare birla jk pop primer sandpaper emery blade scraper पुट्टी दीवार प्राइमर रेगमाल"
   },
   {
     id: "plumbing",
@@ -70,10 +75,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "प्रमुख विभाग",
     name_en: "Plumbing & Pipe Fittings",
     name_hi: "प्लंबिंग और पाइप फिटिंग",
-    desc_en: "PVC, CPVC, UPVC pipes, elbows, tees, ball valves, brass & GI fittings, tank connectors.",
-    desc_hi: "PVC, CPVC, UPVC पाइप, एल्बो, टी, वाल्व, ब्रास और GI फिटिंग, टंकी कनेक्टर।",
+    desc_en: "PVC, CPVC, UPVC, and SWR pipes, elbows, tees, reducers, unions, ball valves, brass/GI fittings, and tank connectors.",
+    desc_hi: "PVC, CPVC, UPVC और SWR पाइप, एल्बो, टी, रिड्यूसर, यूनियन, बॉल वाल्व, ब्रास-GI फिटिंग और टंकी कनेक्टर।",
+    items_en: ["PVC, CPVC, UPVC & SWR Pipes", "Elbows, Tees, Couplers & Unions", "Ball, Gate & Check Valves", "Brass & GI Fittings", "Water Tank Connectors & Hose Pipes"],
+    items_hi: ["PVC, CPVC, UPVC और SWR पाइप", "एल्बो, टी, सॉकेट और यूनियन", "बॉल, गेट और चेक वाल्व", "ब्रास और GI फिटिंग", "टंकी निप्पल और होज़ पाइप"],
     brands: ["Enquire for Brands"],
-    keywords: "plumbing pipe pvc cpvc upvc elbow tee valve tank connector प्लंबिंग पाइप नल टंकी"
+    keywords: "plumbing pipe pvc cpvc upvc swr gi brass elbow tee reducer union valve tank connector hose प्लंबिंग पाइप नल टंकी"
   },
   {
     id: "sanitary",
@@ -84,10 +91,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "प्रमुख विभाग",
     name_en: "Bathroom & Sanitaryware",
     name_hi: "बाथरूम फिटिंग और सैनिटरी",
-    desc_en: "Bathroom taps, bib cocks, showers, wash basins, flush fittings, and floor drains.",
-    desc_hi: "बाथरूम नल, बिब कॉक, शॉवर, वॉश बेसिन, फ्लश फिटिंग और जाली।",
+    desc_en: "Bathroom taps, pillar cocks, bib cocks, angle valves, showers, health faucets, flush tanks, basins, and floor drains.",
+    desc_hi: "बाथरूम नल, पिलर कॉक, बिब कॉक, एंगल वाल्व, शॉवर, हेल्थ फॉसेट, फ्लश टैंक, बेसिन और जाली।",
+    items_en: ["Bib Cocks, Pillar Cocks & Mixers", "Angle Valves & Flexible Pipes", "Showers & Health Faucets", "Wash Basins & Kitchen Sinks", "Flush Fittings & Floor Traps"],
+    items_hi: ["बिब कॉक, पिलर कॉक और मिक्सर", "एंगल वाल्व और कनेक्शन पाइप", "शॉवर और जेट स्प्रे", "वॉश बेसिन और किचन सिंक", "फ्लश फिटिंग और जाली"],
     brands: ["Enquire for Brands"],
-    keywords: "bathroom tap faucet shower basin toilet sink drain नल बाथरूम बेसिन शॉवर"
+    keywords: "bathroom tap faucet bib pillar cock angle valve shower basin toilet sink flush drain नल बाथरूम बेसिन शॉवर"
   },
   {
     id: "fasteners",
@@ -98,10 +107,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "उपलब्धता / थोक ऑर्डर पूछें",
     name_en: "Nails, Screws & Fasteners",
     name_hi: "कील, स्क्रू, नट-बोल्ट",
-    desc_en: "Wood, drywall & self-tapping screws, iron/concrete nails, nuts, bolts, washers, anchors.",
-    desc_hi: "लकड़ी व मेटल स्क्रू, कील, नट-बोल्ट, वॉशर और वॉल प्लग।",
+    desc_en: "Iron and concrete nails, wood, drywall and self-tapping screws, hex bolts, nuts, washers, anchors, and wall plugs.",
+    desc_hi: "लोहा व कंक्रीट कील, लकड़ी व जिप्सम स्क्रू, हेक्स बोल्ट, नट, वॉशर, एंकर फास्टनर और गुल्ली।",
+    items_en: ["Wire, Iron & Concrete Nails", "Wood, Drywall & Self-Tapping Screws", "Hex Bolts, Studs & Nuts", "Flat & Spring Washers", "Plastic Wall Plugs & Anchor Bolts"],
+    items_hi: ["लोहा और कंक्रीट कील", "वुड, जिप्सम और सेल्फ-टैपिंग स्क्रू", "हेक्स बोल्ट और नट", "फ्लैट व स्प्रिंग वॉशर", "प्लास्टिक गुल्ली और एंकर बोल्ट"],
     brands: ["Enquire for Availability"],
-    keywords: "screw nail nut bolt washer anchor fastener कील स्क्रू पेंच नट बोल्ट"
+    keywords: "screw nail wire concrete wood drywall self tapping nut bolt washer anchor wall plug rivet hook clamp कील स्क्रू पेंच नट बोल्ट गुल्ली"
   },
   {
     id: "adhesives",
@@ -112,10 +123,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "उपलब्धता / थोक ऑर्डर पूछें",
     name_en: "Adhesives, Sealants & Tapes",
     name_hi: "गोंद, सीलेंट और टेप",
-    desc_en: "Wood adhesives, epoxy, silicone sealants, PVC/CPVC solvent cement, PTFE & masking tapes.",
-    desc_hi: "लकड़ी का गोंद, एपॉक्सी, सिलिकॉन सीलेंट, सॉल्वेंट सीमेंट और टेप।",
+    desc_en: "Wood glue, epoxy putty & resins, silicone/acrylic sealants, PVC/CPVC solvent cement, PTFE tape, masking & duct tapes.",
+    desc_hi: "लकड़ी का गोंद, एपॉक्सी, एम-सील, सिलिकॉन सीलेंट, सॉल्वेंट सीमेंट, टेफ्लॉन और मास्किंग टेप।",
+    items_en: ["Wood & Carpentry Adhesives", "Epoxy Compounds & M-Seal", "Silicone & Gap Sealants", "PVC / CPVC Solvent Cement", "PTFE, Masking, Insulation & Duct Tapes"],
+    items_hi: ["लकड़ी का गोंद", "एपॉक्सी और सीलेंट कंपाउंड", "सिलिकॉन सीलेंट", "PVC / CPVC सॉल्वेंट सीमेंट", "टेफ्लॉन, मास्किंग व डक्ट टेप"],
     brands: ["Enquire for Availability"],
-    keywords: "adhesive glue fevicol araldite m-seal silicone tape solvent cement गोंद टेप"
+    keywords: "adhesive glue fevicol araldite m-seal silicone sealant ptfe teflon masking duct foam tape solvent cement गोंद टेप सीलेंट"
   },
   {
     id: "tools",
@@ -126,10 +139,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "उपलब्धता / थोक ऑर्डर पूछें",
     name_en: "Hand & Power Tools",
     name_hi: "हैंड और पावर टूल्स",
-    desc_en: "Hammers, pliers, spanners, screwdrivers, measuring tapes, drill bits, and cutting discs.",
-    desc_hi: "हथौड़ा, प्लास, पाना, पेचकस, इंची टेप, ड्रिल बिट और कटिंग ब्लेड।",
+    desc_en: "Hammers, pliers, spanners, Allen keys, screwdrivers, measuring tapes, spirit levels, hacksaw blades, drill bits, and cutting discs.",
+    desc_hi: "हथौड़ा, प्लास, पाना, एलन की, पेचकस, इंची टेप, लेवल, आरी ब्लेड, ड्रिल बिट और कटिंग डिस्क।",
+    items_en: ["Hammers, Chisels & Trowels", "Pliers, Spanners & Pipe Wrenches", "Screwdrivers & Allen Keys", "Measuring Tapes & Spirit Levels", "Drill Bits, Cutting & Grinding Discs"],
+    items_hi: ["हथौड़ा, छेनी और करनी", "प्लास, पाना और पाइप रिंच", "पेचकस और एलन की", "इंची टेप और स्पिरिट लेवल", "ड्रिल बिट और कटिंग डिस्क"],
     brands: ["Enquire for Availability"],
-    keywords: "tool hammer plier spanner wrench drill cutter blade tape औजार हथौड़ा प्लास"
+    keywords: "tool hammer chisel trowel plier spanner wrench allen key screwdriver tape level hacksaw drill bit cutter disc औजार हथौड़ा प्लास पाना"
   },
   {
     id: "locks",
@@ -140,10 +155,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "उपलब्धता / थोक ऑर्डर पूछें",
     name_en: "Locks, Hinges & Door Fittings",
     name_hi: "ताले, कब्जे और दरवाजे का सामान",
-    desc_en: "Padlocks, mortise locks, door handles, hinges, tower bolts, aldrops, and stoppers.",
-    desc_hi: "ताले, डोर हैंडल, कब्जे, सिटकनी, अलड्रॉप और डोर स्टॉपर।",
+    desc_en: "Padlocks, mortise & cylindrical door locks, butt & concealed hinges, tower bolts, aldrops, door closers, and stoppers.",
+    desc_hi: "ताले, मोर्टाइज व मेन डोर लॉक, कब्जे, सिटकनी, अलड्रॉप, डोर क्लोजर और स्टॉपर।",
+    items_en: ["Padlocks & Main Door Locks", "Door & Cabinet Handles", "Butt & Concealed Hinges", "Tower Bolts, Aldrops & Latches", "Door Closers, Stoppers & Magnets"],
+    items_hi: ["ताले और मेन डोर लॉक", "दरवाजे और कैबिनेट हैंडल", "कब्जे (हिंजेस)", "सिटकनी, अलड्रॉप और कुंडी", "डोर क्लोजर और स्टॉपर"],
     brands: ["Enquire for Availability"],
-    keywords: "lock padlock handle hinge tower bolt aldrop door ताला हैंडल कब्जा दरवाजा"
+    keywords: "lock padlock mortise handle hinge tower bolt aldrop latch door closer stopper magnet ताला हैंडल कब्जा सिटकनी दरवाजा"
   },
   {
     id: "electrical",
@@ -154,10 +171,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "उपलब्धता / थोक ऑर्डर पूछें",
     name_en: "Electrical Supplies",
     name_hi: "बिजली और वायरिंग का सामान",
-    desc_en: "House-wiring cables, PVC conduits, switches, sockets, MCBs, and insulation tape.",
-    desc_hi: "बिजली के तार, पाइप, स्विच, सॉकेट, एमसीबी और इन्सुलेशन टेप।",
+    desc_en: "House-wiring cables, flexible wires, PVC conduits, junction boxes, switches, sockets, MCBs, holders, and cable clips.",
+    desc_hi: "हाउस वायरिंग केबल, फ्लेक्सिबल तार, PVC कंड्यूट पाइप, जंक्शन बॉक्स, स्विच, सॉकेट, MCB और होल्डर।",
+    items_en: ["House-Wiring & Flexible Cables", "PVC Conduits & Junction Boxes", "Switches, Sockets & Plug Tops", "MCBs, RCCBs & Distribution Boxes", "Holders, Regulators & Cable Ties"],
+    items_hi: ["हाउस वायरिंग और फ्लेक्सिबल तार", "PVC पाइप और जंक्शन बॉक्स", "स्विच, सॉकेट और प्लग", "MCB और डिस्ट्रीब्यूशन बॉक्स", "बल्ब होल्डर, रेगुलेटर और क्लिप"],
     brands: ["Enquire for Availability"],
-    keywords: "electrical wire cable switch socket mcb conduit bulb बिजली तार स्विच"
+    keywords: "electrical wire cable flexible pvc conduit junction box switch socket plug mcb rccb holder regulator tie बिजली तार स्विच"
   },
   {
     id: "cement",
@@ -168,10 +187,12 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "उपलब्धता / थोक ऑर्डर पूछें",
     name_en: "Cement & Masonry Materials",
     name_hi: "सीमेंट और निर्माण सामग्री",
-    desc_en: "Cement, white cement, POP, tile adhesives, binding wire, and wire mesh.",
-    desc_hi: "सीमेंट, व्हाइट सीमेंट, पीओपी, टाइल एडहेसिव, बाइंडिंग तार और जाली।",
+    desc_en: "OPC/PPC cement, white cement, gypsum plaster, tile adhesives & grouts, tile spacers, binding wire, GI wire, and chicken mesh.",
+    desc_hi: "OPC/PPC सीमेंट, सफेद सीमेंट, जिप्सम प्लास्टर, टाइल एडहेसिव व ग्राउट, बाइंडिंग तार, GI तार और मुर्गा जाली।",
+    items_en: ["OPC, PPC & White Cement", "Tile Adhesives, Grout & Spacers", "Binding Wire & GI Wire", "Chicken Mesh & Welded Wire Mesh", "Masonry Trowels & Shuttering Items"],
+    items_hi: ["OPC, PPC और व्हाइट सीमेंट", "टाइल एडहेसिव, ग्राउट और स्पेसर", "बाइंडिंग तार और GI तार", "चिकन मेश और वेल्डेड जाली", "राजमिस्त्री के औजार व शटरिंग सामान"],
     brands: ["Enquire for Availability"],
-    keywords: "cement masonry pop tile adhesive binding wire mesh सीमेंट निर्माण मसाला"
+    keywords: "cement opc ppc white gypsum tile adhesive grout spacer binding gi wire chicken mesh masonry सीमेंट निर्माण जाली तार"
   },
   {
     id: "safety",
@@ -182,17 +203,19 @@ window.SAHU_DEPARTMENTS = [
     badge_hi: "उपलब्धता / थोक ऑर्डर पूछें",
     name_en: "Furniture Hardware & Safety",
     name_hi: "फर्नीचर हार्डवेयर और सेफ्टी",
-    desc_en: "Drawer channels, cabinet fittings, ropes, tarpaulins, safety gloves, and helmets.",
-    desc_hi: "दराज चैनल, कैबिनेट फिटिंग, रस्सी, तिरपाल, सेफ्टी ग्लव्स और हेलमेट।",
+    desc_en: "Drawer telescopic channels, cabinet hinges, curtain rods/brackets, safety helmets, gloves, goggles, tarpaulins, ropes, and ladders.",
+    desc_hi: "दराज चैनल, कैबिनेट फिटिंग, पर्दा रॉड-ब्रैकेट, सेफ्टी हेलमेट, ग्लव्स, गॉगल्स, तिरपाल, रस्सी और सीढ़ी।",
+    items_en: ["Drawer Channels & Cabinet Fittings", "Curtain Brackets, Rods & Shelf Supports", "Safety Helmets, Gloves & Goggles", "Dust Masks & Reflective Jackets", "Tarpaulins, Nylon Ropes & Ladders"],
+    items_hi: ["दराज चैनल और कैबिनेट फिटिंग", "पर्दा ब्रैकेट, रॉड और शेल्फ सपोर्ट", "सेफ्टी हेलमेट, ग्लव्स और चश्मा", "डस्ट मास्क और सेफ्टी जैकेट", "तिरपाल, नायलॉन रस्सी और सीढ़ी"],
     brands: ["Enquire for Availability"],
-    keywords: "safety helmet gloves rope tarpaulin furniture channel hinge सेफ्टी रस्सी तिरपाल"
+    keywords: "safety helmet gloves goggles mask jacket rope tarpaulin ladder bucket furniture drawer channel curtain bracket सेफ्टी रस्सी तिरपाल सीढ़ी"
   }
 ];
 
 /**
- * Curated Featured Items & Identified Brands
- * Note: No invented prices or fake "In Stock" claims. Every card routes to
- * a pre-filled WhatsApp enquiry so the store confirms availability and rate.
+ * Curated Featured Items & Generic Material Directory
+ * No invented prices or fake "In Stock" claims. Every card routes to
+ * a pre-filled WhatsApp enquiry so the store confirms availability, rate, and on-site delivery.
  */
 window.SAHU_PRODUCTS = [
   {
@@ -252,6 +275,20 @@ window.SAHU_PRODUCTS = [
     keywords: "kansai nerolac paint interior exterior primer नेरोलैक पेंट"
   },
   {
+    id: "painting-accessories-set",
+    dept: "paints",
+    group: "painting",
+    brand: "Painting Supplies",
+    name_en: "Brushes, Rollers, Enamels & Thinners",
+    name_hi: "पेंट ब्रश, रोलर, इनेमल और थिनर",
+    use_en: "Wall brushes, foam/wool rollers, paint trays, wood/metal enamels, and turpentine oil.",
+    use_hi: "दीवार पेंट ब्रश, रोलर, ट्रे, लकड़ी-लोहे का इनेमल और तारपीन तेल।",
+    spec_en: "Sizes & availability: Ask on WhatsApp",
+    spec_hi: "साइज और उपलब्धता: WhatsApp पर पूछें",
+    image: "",
+    keywords: "brush roller tray enamel primer thinner turpentine ब्रश रोलर इनेमल थिनर"
+  },
+  {
     id: "dr-fixit-pidiproof",
     dept: "waterproofing",
     group: "painting",
@@ -298,42 +335,42 @@ window.SAHU_PRODUCTS = [
     dept: "plumbing",
     group: "plumbing",
     brand: "Plumbing Range",
-    name_en: "PVC, CPVC & UPVC Pipes and Fittings",
-    name_hi: "PVC, CPVC और UPVC पाइप व फिटिंग",
-    use_en: "Hot and cold water supply pipes, elbows, tees, couplers, and tank connections.",
-    use_hi: "ठंडे व गर्म पानी के पाइप, एल्बो, टी, सॉकेट और टंकी फिटिंग।",
+    name_en: "PVC, CPVC, UPVC & SWR Pipes and Fittings",
+    name_hi: "PVC, CPVC, UPVC और SWR पाइप व फिटिंग",
+    use_en: "Hot and cold water pipes, drainage pipes, elbows, tees, reducers, unions, and tank nipples.",
+    use_hi: "ठंडे-गर्म पानी और ड्रेनेज पाइप, एल्बो, टी, रिड्यूसर, यूनियन और टंकी फिटिंग।",
     spec_en: "Sizes & brands: Ask on WhatsApp",
     spec_hi: "साइज और ब्रांड: WhatsApp पर पूछें",
     image: "",
-    keywords: "pvc cpvc upvc pipe elbow tee socket plumbing प्लंबिंग पाइप फिटिंग"
+    keywords: "pvc cpvc upvc swr pipe elbow tee socket union reducer tank plumbing प्लंबिंग पाइप फिटिंग"
   },
   {
     id: "taps-valves-sanitary",
     dept: "sanitary",
     group: "plumbing",
     brand: "Plumbing & Sanitary",
-    name_en: "Taps, Bib Cocks, Ball Valves & Mixers",
-    name_hi: "नल, बिब कॉक, बॉल वाल्व और मिक्सर",
-    use_en: "Everyday bathroom, kitchen, and water-line taps, valves, and flush accessories.",
-    use_hi: "बाथरूम, किचन और पानी की लाइन के लिए नल, वाल्व और फिटिंग।",
+    name_en: "Taps, Bib Cocks, Ball Valves & Showers",
+    name_hi: "नल, बिब कॉक, बॉल वाल्व और शॉवर",
+    use_en: "Bathroom and kitchen taps, pillar cocks, angle valves, health faucets, and floor drains.",
+    use_hi: "बाथरूम व किचन के नल, पिलर कॉक, एंगल वाल्व, जेट स्प्रे और जाली।",
     spec_en: "Models & availability: Confirm with store",
     spec_hi: "मॉडल और उपलब्धता: दुकान से पूछें",
     image: "",
-    keywords: "tap bib cock ball valve mixer bathroom kitchen नल वाल्व बाथरूम"
+    keywords: "tap bib pillar cock ball angle valve shower mixer bathroom kitchen नल वाल्व बाथरूम"
   },
   {
     id: "fasteners-bulk",
     dept: "fasteners",
     group: "hardware",
     brand: "General Hardware",
-    name_en: "Screws, Nails, Nuts, Bolts & Anchors",
-    name_hi: "स्क्रू, कील, नट-बोल्ट और वॉल प्लग",
-    use_en: "Small packets for home repairs as well as bulk site quantities on order.",
-    use_hi: "घर की मरम्मत के छोटे पैकेट और साइट के लिए थोक ऑर्डर उपलब्ध।",
+    name_en: "Screws, Nails, Nuts, Bolts, Washers & Anchors",
+    name_hi: "स्क्रू, कील, नट-बोल्ट, वॉशर और वॉल प्लग",
+    use_en: "Wood, drywall & self-tapping screws, concrete nails, and fasteners in small packets or bulk.",
+    use_hi: "लकड़ी, जिप्सम व सेल्फ-टैपिंग स्क्रू, कंक्रीट कील छोटे पैकेट और थोक में उपलब्ध।",
     spec_en: "Sizes & bulk rates: Enquire on WhatsApp",
     spec_hi: "साइज और थोक रेट: WhatsApp पर पूछें",
     image: "",
-    keywords: "screw nail nut bolt washer anchor 2 inch स्क्रू कील नट बोल्ट"
+    keywords: "screw nail nut bolt washer anchor wall plug 2 inch स्क्रू कील नट बोल्ट गुल्ली"
   },
   {
     id: "adhesives-sealants-item",
@@ -342,8 +379,8 @@ window.SAHU_PRODUCTS = [
     brand: "Adhesives & Tapes",
     name_en: "Wood Adhesives, Silicone Sealants & Tapes",
     name_hi: "गोंद, सिलिकॉन सीलेंट और सॉल्वेंट सीमेंट",
-    use_en: "Carpentry glue, PVC/CPVC solvent cement, PTFE thread tape, and masking tapes.",
-    use_hi: "लकड़ी का गोंद, PVC/CPVC सॉल्वेंट, टेफ्लॉन टेप और मास्किंग टेप।",
+    use_en: "Carpentry glue, epoxy putty, PVC/CPVC solvent cement, PTFE thread tape, and masking tapes.",
+    use_hi: "लकड़ी का गोंद, एपॉक्सी, PVC/CPVC सॉल्वेंट, टेफ्लॉन टेप और मास्किंग टेप।",
     spec_en: "Enquire for availability & bulk rates",
     spec_hi: "उपलब्धता और थोक रेट के लिए पूछें",
     image: "",
@@ -356,12 +393,12 @@ window.SAHU_PRODUCTS = [
     brand: "Tools & Accessories",
     name_en: "Hand Tools, Drill Bits & Cutting Blades",
     name_hi: "हैंड टूल्स, ड्रिल बिट और कटिंग ब्लेड",
-    use_en: "Hammers, pliers, spanners, screwdrivers, measuring tapes, and cutting discs.",
-    use_hi: "हथौड़ा, प्लास, पाना, पेचकस, इंची टेप और कटिंग डिस्क।",
+    use_en: "Hammers, pliers, spanners, screwdrivers, measuring tapes, spirit levels, and cutting discs.",
+    use_hi: "हथौड़ा, प्लास, पाना, पेचकस, इंची टेप, लेवल और कटिंग डिस्क।",
     spec_en: "Available on enquiry / bulk order",
     spec_hi: "पूछताछ और थोक ऑर्डर पर उपलब्ध",
     image: "",
-    keywords: "tool hammer plier spanner wrench drill bit cutter blade औजार हथौड़ा"
+    keywords: "tool hammer plier spanner wrench drill bit cutter blade tape औजार हथौड़ा"
   },
   {
     id: "locks-door-hardware-item",
@@ -370,12 +407,12 @@ window.SAHU_PRODUCTS = [
     brand: "Door Hardware",
     name_en: "Locks, Hinges, Tower Bolts & Handles",
     name_hi: "ताले, कब्जे, सिटकनी और डोर हैंडल",
-    use_en: "Padlocks, door handles, butt hinges, aldrops, and door stoppers for homes and sites.",
-    use_hi: "ताले, डोर हैंडल, कब्जे, अलड्रॉप और डोर स्टॉपर।",
+    use_en: "Padlocks, mortise locks, door handles, butt hinges, aldrops, door closers, and stoppers.",
+    use_hi: "ताले, डोर लॉक, हैंडल, कब्जे, अलड्रॉप, डोर क्लोजर और स्टॉपर।",
     spec_en: "Available on enquiry / bulk order",
     spec_hi: "पूछताछ और थोक ऑर्डर पर उपलब्ध",
     image: "",
-    keywords: "lock padlock hinge tower bolt aldrop handle door ताला कब्जा हैंडल"
+    keywords: "lock padlock mortise hinge tower bolt aldrop handle door ताला कब्जा हैंडल"
   },
   {
     id: "electrical-supplies-item",
@@ -384,25 +421,25 @@ window.SAHU_PRODUCTS = [
     brand: "Electrical Range",
     name_en: "Wires, Conduits, Switches & MCBs",
     name_hi: "बिजली के तार, पाइप, स्विच और एमसीबी",
-    use_en: "House-wiring cables, PVC conduits, modular switches, sockets, and circuit breakers.",
-    use_hi: "हाउस वायरिंग केबल, PVC पाइप, स्विच, सॉकेट और एमसीबी।",
+    use_en: "House-wiring cables, PVC conduits, junction boxes, modular switches, sockets, and MCBs.",
+    use_hi: "हाउस वायरिंग केबल, PVC पाइप, जंक्शन बॉक्स, स्विच, सॉकेट और एमसीबी।",
     spec_en: "Available on enquiry / bulk order",
     spec_hi: "पूछताछ और थोक ऑर्डर पर उपलब्ध",
     image: "",
-    keywords: "electrical wire cable switch socket mcb conduit बिजली तार स्विच"
+    keywords: "electrical wire cable switch socket mcb conduit junction box बिजली तार स्विच"
   },
   {
     id: "cement-safety-item",
     dept: "cement",
     group: "building",
     brand: "Construction & Safety",
-    name_en: "Cement, POP, Tile Adhesive & Safety Gear",
-    name_hi: "सीमेंट, पीओपी, टाइल एडहेसिव और सेफ्टी सामान",
-    use_en: "Construction cement, binding wire, wire mesh, ropes, tarpaulins, and protective gloves.",
-    use_hi: "सीमेंट, बाइंडिंग तार, जाली, रस्सी, तिरपाल और सेफ्टी ग्लव्स।",
+    name_en: "Cement, POP, Tile Adhesive, Mesh & Safety Gear",
+    name_hi: "सीमेंट, पीओपी, टाइल एडहेसिव, जाली और सेफ्टी सामान",
+    use_en: "Cement, binding wire, chicken mesh, ropes, tarpaulins, ladders, safety helmets, and gloves.",
+    use_hi: "सीमेंट, बाइंडिंग तार, जाली, रस्सी, तिरपाल, सीढ़ी, सेफ्टी हेलमेट और ग्लव्स।",
     spec_en: "Available on enquiry / bulk order",
     spec_hi: "पूछताछ और थोक ऑर्डर पर उपलब्ध",
     image: "",
-    keywords: "cement pop tile adhesive wire mesh safety rope tarpaulin सीमेंट रस्सी सेफ्टी"
+    keywords: "cement pop tile adhesive wire mesh safety helmet gloves rope tarpaulin ladder सीमेंट रस्सी सेफ्टी जाली"
   }
 ];

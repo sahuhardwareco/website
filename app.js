@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAHU HARDWARE & CO — Client Interaction, Bilingual i18n & Safe DOM Rendering
+   SAHU HARDWARE & CO - Client Interaction, Bilingual i18n & Safe DOM Rendering
    ========================================================================== */
 
 (function () {
@@ -25,13 +25,13 @@
       hero_cta_call: "Call 8340652336",
       fact_1_title: "Paints & Plumbing Focus",
       fact_1_desc: "Berger, Dulux, Nerolac, Dr. Fixit & Pipes",
-      fact_2_title: "Retail & Bulk Orders",
-      fact_2_desc: "Home repairs & contractor material lists",
-      crest_caption: "Main Road, Kadamkuan · Approx. 9:00 AM – 9:00 PM",
+      fact_2_title: "On-Site Delivery on Enquiry",
+      fact_2_desc: "Available for contractor & local home orders",
+      crest_caption: "Main Road, Kadamkuan · 9:00 AM - 9:00 PM",
       cat_kicker: "Shop Departments",
       cat_title: "Find What You Need",
       cat_sub:
-        "Painting and plumbing are our primary departments. Other hardware and building supplies are also available on enquiry and bulk order.",
+        "Painting and plumbing are our primary departments. Other hardware and building materials are also available on enquiry and bulk order.",
       search_label: "Search products, brands, or categories",
       search_placeholder: "Search e.g. Berger paint, putty, pipe, tap, screw...",
       filter_all: "All (12)",
@@ -45,15 +45,15 @@
       empty_cta: "Ask on WhatsApp",
       brand_all: "All Brands",
       prod_kicker: "Key Brands & Everyday Items",
-      prod_title: "Popular Products & Brands",
+      prod_title: "Popular Products & Materials",
       prod_sub: "Tap any item to ask for today's rate, available pack sizes, or stock on WhatsApp.",
       bulk_kicker: "For Contractors, Builders & Painters",
       bulk_title: "Bulk & Site Material Enquiry",
       bulk_desc:
-        "Need paints, plumbing fittings, fasteners, electrical items, or hardware in bulk? Write your material list below and send it directly to our store on WhatsApp or Email.",
+        "Need paints, plumbing fittings, fasteners, electrical items, or hardware in bulk? Write your material list below and send it directly to our store on WhatsApp.",
       bulk_pt1: "Small repair items and full project material lists welcome",
       bulk_pt2: "Other hardware departments arranged on bulk enquiry",
-      bulk_pt3: "Rates, availability, and delivery terms confirmed directly by the store",
+      bulk_pt3: "On-site delivery available on enquiry for contractor and local home orders",
       form_name: "Your Name *",
       form_name_ph: "e.g. Rajesh Kumar",
       form_phone: "Phone / WhatsApp Number *",
@@ -65,15 +65,14 @@
       form_items: "Required Materials & Quantities *",
       form_items_ph: "e.g. 40kg Birla White Putty - 10 bags, Berger WeatherCoat 20L - 4 buckets, 1 inch CPVC pipes...",
       form_submit_wa: "Send List on WhatsApp",
-      form_submit_email: "Send via Email",
       about_kicker: "About Sahu Hardware & Co.",
       about_title: "Dependable Local Store Since 1935",
       trust_1_t: "Established in 1935",
       trust_1_d: "Serving Patna families, homeowners, and trade professionals from Kadamkuan for generations.",
       trust_2_t: "Paints & Plumbing Focus",
       trust_2_d: "Strong focus on wall paints, waterproofing, wall putty, and everyday plumbing & sanitary fittings.",
-      trust_3_t: "Honest Guidance",
-      trust_3_d: "Direct assistance by phone, WhatsApp, or at the counter so you get the right size and material.",
+      trust_3_t: "On-Site Delivery on Enquiry",
+      trust_3_d: "Local delivery arranged on enquiry for contractor site lists and local household orders.",
       trust_4_t: "Single Item to Bulk Lists",
       trust_4_d: "Whether you need one packet of screws or a complete site list, enquiry is quick and straightforward.",
       contact_kicker: "Visit or Contact",
@@ -82,15 +81,17 @@
       val_address: "Shop No., Sahu Hardware & Co., THAN. 137, Ward No. 38, Circle, Holding No. 1, Main Road, Kadamkuan, Patna, Bihar 800003",
       lbl_phone: "Phone & WhatsApp",
       lbl_hours: "Store Hours",
-      val_hours: "Approx. 9:00 AM – 9:00 PM (Please call or WhatsApp to confirm before visiting)",
-      lbl_email: "Email",
+      val_hours: "9:00 AM - 9:00 PM (Call or WhatsApp to confirm before visiting)",
+      lbl_delivery: "Delivery",
+      val_delivery: "On-site delivery available on enquiry for contractor and local home orders",
       btn_call_store: "Call Store",
       btn_wa_store: "WhatsApp Us",
       btn_directions: "Get Directions",
-      footer_desc: "SAHU HARDWARE & CO. (साहू हार्डवेयर & क.) — ESTD. 1935. Kadamkuan, Patna, Bihar 800003.",
+      footer_desc: "SAHU HARDWARE & CO. (साहू हार्डवेयर & क.), ESTD. 1935. Kadamkuan, Patna, Bihar 800003.",
       footer_cats: "Key Departments",
       footer_contact: "Contact",
-      footer_hours: "Approx. 9:00 AM – 9:00 PM",
+      footer_hours: "9:00 AM - 9:00 PM",
+      footer_delivery: "On-site delivery on enquiry",
       footer_copy: "© 2026 Sahu Hardware & Co., Patna. All rights reserved.",
       dock_home: "Home",
       dock_products: "Products",
@@ -113,15 +114,15 @@
       hero_badge: "स्थापित 1935 · कदमकुआँ, पटना, बिहार",
       hero_title: "हर काम के लिए पेंट, प्लंबिंग और हार्डवेयर।",
       hero_lead:
-        "घर की छोटी मरम्मत से लेकर ठेकेदारों की पूरी मटेरियल लिस्ट तक — पेंट, वॉटरप्रूफिंग, वॉल पुट्टी, पाइप और हार्डवेयर के लिए साहू हार्डवेयर & क. से संपर्क करें।",
+        "घर की छोटी मरम्मत से लेकर ठेकेदारों की पूरी मटेरियल लिस्ट तक: पेंट, वॉटरप्रूफिंग, वॉल पुट्टी, पाइप और हार्डवेयर के लिए साहू हार्डवेयर & क. से संपर्क करें।",
       hero_cta_browse: "उत्पाद देखें",
       hero_cta_whatsapp: "WhatsApp पर पूछें",
       hero_cta_call: "कॉल करें: 8340652336",
       fact_1_title: "पेंट और प्लंबिंग प्रमुख",
       fact_1_desc: "बर्जर, ड्यूलक्स, नेरोलैक, डॉ. फिक्सिट और पाइप",
-      fact_2_title: "रिटेल और थोक ऑर्डर",
-      fact_2_desc: "घर के काम व ठेकेदारों की मटेरियल लिस्ट",
-      crest_caption: "मेन रोड, कदमकुआँ · लगभग 9:00 AM – 9:00 PM",
+      fact_2_title: "पूछताछ पर साइट डिलीवरी",
+      fact_2_desc: "ठेकेदार और लोकल होम ऑर्डर के लिए उपलब्ध",
+      crest_caption: "मेन रोड, कदमकुआँ · 9:00 AM - 9:00 PM",
       cat_kicker: "दुकान के विभाग",
       cat_title: "ज़रूरत का सामान खोजें",
       cat_sub:
@@ -139,15 +140,15 @@
       empty_cta: "WhatsApp पर पूछें",
       brand_all: "सभी ब्रांड",
       prod_kicker: "प्रमुख ब्रांड और रोज़मर्रा के उत्पाद",
-      prod_title: "लोकप्रिय उत्पाद और ब्रांड्स",
+      prod_title: "लोकप्रिय उत्पाद और सामग्री",
       prod_sub: "रेट, पैक साइज या उपलब्धता जानने के लिए किसी भी आइटम पर टैप करें।",
       bulk_kicker: "ठेकेदार, बिल्डर और पेंटर के लिए",
       bulk_title: "थोक और साइट मटेरियल पूछताछ",
       bulk_desc:
-        "साइट के लिए पेंट, प्लंबिंग फिटिंग, स्क्रू, बिजली या अन्य हार्डवेयर चाहिए? नीचे अपनी लिस्ट लिखें और सीधे WhatsApp या ईमेल से भेजें।",
+        "साइट के लिए पेंट, प्लंबिंग फिटिंग, स्क्रू, बिजली या अन्य हार्डवेयर चाहिए? नीचे अपनी लिस्ट लिखें और सीधे WhatsApp पर भेजें।",
       bulk_pt1: "छोटे रिपेयर सामान और बड़े प्रोजेक्ट की पूरी लिस्ट दोनों का स्वागत है",
       bulk_pt2: "अन्य हार्डवेयर विभाग थोक ऑर्डर पर उपलब्ध कराए जाते हैं",
-      bulk_pt3: "रेट, उपलब्धता और डिलीवरी की जानकारी दुकान से सीधे कन्फर्म की जाएगी",
+      bulk_pt3: "ठेकेदारों और लोकल होम ऑर्डर के लिए पूछताछ पर साइट डिलीवरी उपलब्ध",
       form_name: "आपका नाम *",
       form_name_ph: "जैसे: राजेश कुमार",
       form_phone: "फ़ोन / WhatsApp नंबर *",
@@ -159,15 +160,14 @@
       form_items: "ज़रूरी सामान और मात्रा *",
       form_items_ph: "जैसे: बिरला पुट्टी 10 बैग, बर्जर वेदरकोट 20L - 4 बाल्टी, 1 इंच CPVC पाइप...",
       form_submit_wa: "WhatsApp पर लिस्ट भेजें",
-      form_submit_email: "ईमेल से भेजें",
       about_kicker: "साहू हार्डवेयर & क. के बारे में",
       about_title: "1935 से पटना का भरोसेमंद हार्डवेयर स्टोर",
       trust_1_t: "1935 से सेवा में",
       trust_1_d: "कदमकुआँ में पीढ़ियों से पटना के परिवारों, घर मालिकों और कारीगरों की सेवा।",
       trust_2_t: "पेंट और प्लंबिंग पर विशेष ध्यान",
       trust_2_d: "दीवार के पेंट, वॉटरप्रूफिंग, वॉल पुट्टी और प्लंबिंग-सैनिटरी फिटिंग की प्रमुख रेंज।",
-      trust_3_t: "सीधी और सही सलाह",
-      trust_3_d: "सही साइज और सामान चुनने के लिए फ़ोन, WhatsApp या दुकान पर सीधी मदद।",
+      trust_3_t: "पूछताछ पर साइट डिलीवरी",
+      trust_3_d: "ठेकेदारों के साइट ऑर्डर और लोकल होम ऑर्डर के लिए पूछताछ पर डिलीवरी की सुविधा।",
       trust_4_t: "एक पैकेट से थोक लिस्ट तक",
       trust_4_d: "चाहे एक पैकेट स्क्रू चाहिए या पूरी साइट की लिस्ट, पूछताछ करना आसान है।",
       contact_kicker: "दुकान का पता और संपर्क",
@@ -176,15 +176,17 @@
       val_address: "Shop No., साहू हार्डवेयर & क., THAN. 137, वार्ड नं. 38, सर्किल, होल्डिंग नं. 1, मेन रोड, कदमकुआँ, पटना, बिहार 800003",
       lbl_phone: "फ़ोन और WhatsApp",
       lbl_hours: "दुकान का समय",
-      val_hours: "लगभग सुबह 9:00 – रात 9:00 बजे (आने से पहले कॉल या WhatsApp पर कन्फर्म करें)",
-      lbl_email: "ईमेल",
+      val_hours: "9:00 AM - 9:00 PM (आने से पहले कॉल या WhatsApp पर कन्फर्म करें)",
+      lbl_delivery: "डिलीवरी",
+      val_delivery: "ठेकेदार और लोकल होम ऑर्डर के लिए पूछताछ पर साइट डिलीवरी उपलब्ध",
       btn_call_store: "दुकान पर कॉल करें",
       btn_wa_store: "WhatsApp करें",
       btn_directions: "रास्ता देखें",
-      footer_desc: "साहू हार्डवेयर & क. (SAHU HARDWARE & CO.) — स्थापित 1935। कदमकुआँ, पटना, बिहार 800003।",
+      footer_desc: "साहू हार्डवेयर & क. (SAHU HARDWARE & CO.), स्थापित 1935। कदमकुआँ, पटना, बिहार 800003।",
       footer_cats: "प्रमुख विभाग",
       footer_contact: "संपर्क",
-      footer_hours: "लगभग 9:00 AM – 9:00 PM",
+      footer_hours: "9:00 AM - 9:00 PM",
+      footer_delivery: "पूछताछ पर साइट डिलीवरी",
       footer_copy: "© 2026 साहू हार्डवेयर & क., पटना। सर्वाधिकार सुरक्षित।",
       dock_home: "होम",
       dock_products: "उत्पाद",
@@ -200,7 +202,7 @@
     paint: '<path d="M19 3H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/><path d="M10 11v4a2 2 0 0 0 2 2h0v4"/>',
     drop: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
     trowel: '<path d="M3 21h18"/><path d="M6 17h12l-2-8H8z"/><path d="M12 9V4"/>',
-    pipe: '<path d="M4 10h6v8H4z" opacity="0"/><path d="M3 9h7v4a2 2 0 0 0 2 2h9"/><path d="M3 13h4a5 5 0 0 0 5 5h9"/>',
+    pipe: '<path d="M3 9h7v4a2 2 0 0 0 2 2h9"/><path d="M3 13h4a5 5 0 0 0 5 5h9"/>',
     tap: '<path d="M6 12h10a4 4 0 0 1 4 4v2"/><path d="M11 12V7"/><path d="M8 7h6"/><path d="M6 12H4v3h2"/>',
     screw: '<path d="M8 4h8l-2 3v11l-2 3-2-3V7z"/><path d="M9 11l6-1"/><path d="M9 15l6-1"/>',
     sealant: '<path d="M9 3h6l1 4H8z"/><path d="M8 7h8v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/>',
@@ -247,7 +249,16 @@
       const groupOk = currentFilter === "all" || d.group === currentFilter;
       if (!groupOk) return false;
       if (!q) return true;
-      const haystack = [d.name_en, d.name_hi, d.desc_en, d.desc_hi, d.brands.join(" "), d.keywords]
+      const haystack = [
+        d.name_en,
+        d.name_hi,
+        d.desc_en,
+        d.desc_hi,
+        (d.items_en || []).join(" "),
+        (d.items_hi || []).join(" "),
+        d.brands.join(" "),
+        d.keywords
+      ]
         .join(" ")
         .toLowerCase();
       return haystack.includes(q);
@@ -269,6 +280,15 @@
       const title = createEl("h3", "", currentLang === "hi" ? d.name_hi : d.name_en);
       const desc = createEl("p", "dept-desc", currentLang === "hi" ? d.desc_hi : d.desc_en);
       body.append(title, desc);
+
+      const itemsList = currentLang === "hi" ? d.items_hi : d.items_en;
+      if (itemsList && itemsList.length > 0) {
+        const itemsWrap = createEl("div", "dept-items");
+        itemsList.forEach((itemLabel) => {
+          itemsWrap.appendChild(createEl("span", "dept-item-tag", itemLabel));
+        });
+        body.appendChild(itemsWrap);
+      }
 
       const brandsLine = createEl("div", "dept-brands", d.brands.join(" · "));
 
@@ -477,10 +497,9 @@
     });
   }
 
-  // Bulk enquiry form -> WhatsApp or Email
+  // Bulk enquiry form -> WhatsApp
   const bulkForm = document.getElementById("bulk-form");
   const bulkError = document.getElementById("bulk-error");
-  const bulkEmailBtn = document.getElementById("bulk-email-btn");
 
   function getBulkPayload() {
     const name = document.getElementById("bulk-name").value.trim();
@@ -497,13 +516,13 @@
 
     bulkError.hidden = true;
     return [
-      "Bulk / Material Enquiry — Sahu Hardware & Co.",
+      "Bulk / Material Enquiry - Sahu Hardware & Co.",
       "Name: " + name,
       "Phone: " + phone,
       company ? "Company/Project: " + company : null,
       location ? "Site Location: " + location : null,
       "Materials:\n" + items,
-      "\nPlease share price and availability."
+      "\nPlease share price, availability, and on-site delivery details."
     ]
       .filter(Boolean)
       .join("\n");
@@ -515,14 +534,6 @@
     if (!message) return;
     const url = "https://wa.me/" + window.SAHU_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(message);
     window.open(url, "_blank", "noopener,noreferrer");
-  });
-
-  bulkEmailBtn.addEventListener("click", () => {
-    const message = getBulkPayload();
-    if (!message) return;
-    const subject = encodeURIComponent("Bulk Material Enquiry — Sahu Hardware & Co.");
-    const body = encodeURIComponent(message);
-    window.location.href = "mailto:" + window.SAHU_CONFIG.email + "?subject=" + subject + "&body=" + body;
   });
 
   // Init language from storage
