@@ -392,7 +392,7 @@
     });
   });
 
-  // Mark paint wipe reveal as seen on this device and remove overlay after 1.6s
+  // Mark paint wipe reveal as seen on this device and remove overlay after 4.1s
   const paintReveal = document.getElementById("paint-reveal");
   if (paintReveal) {
     try {
@@ -400,7 +400,7 @@
     } catch (_) {}
     setTimeout(() => {
       paintReveal.remove();
-    }, 1600);
+    }, 4100);
   }
 
   // Awards 1-at-a-time auto-playing carousel (4s interval, pauses on user interaction, resumes when untouched)
