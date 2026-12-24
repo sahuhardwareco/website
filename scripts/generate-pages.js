@@ -3,25 +3,21 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { SAHU_CONFIG, SAHU_DEPARTMENTS, SAHU_PRODUCTS } = require("../data/catalogue.js");
+const { SAHU_CONFIG, SAHU_AWARDS, SAHU_BRANDS, SAHU_DEPARTMENTS, SAHU_PRODUCTS } = require("../data/catalogue.js");
 
 const ROOT = path.resolve(__dirname, "..");
-const SITE_URL = SAHU_CONFIG.siteUrl; // https://sahuhardwareco.github.io/website
-const TODAY = "2026-12-23";
+const SITE_URL = SAHU_CONFIG.siteUrl;
+const TODAY = "2026-12-25";
 
 const ICONS = {
   paint: '<path d="M19 3H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/><path d="M10 11v4a2 2 0 0 0 2 2h0v4"/>',
-  drop: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+  brush: '<path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>',
   trowel: '<path d="M3 21h18"/><path d="M6 17h12l-2-8H8z"/><path d="M12 9V4"/>',
-  pipe: '<path d="M3 9h7v4a2 2 0 0 0 2 2h9"/><path d="M3 13h4a5 5 0 0 0 5 5h9"/>',
-  tap: '<path d="M6 12h10a4 4 0 0 1 4 4v2"/><path d="M11 12V7"/><path d="M8 7h6"/><path d="M6 12H4v3h2"/>',
-  screw: '<path d="M8 4h8l-2 3v11l-2 3-2-3V7z"/><path d="M9 11l6-1"/><path d="M9 15l6-1"/>',
+  drop: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
   sealant: '<path d="M9 3h6l1 4H8z"/><path d="M8 7h8v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/>',
-  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-  lock: '<rect width="14" height="10" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-  bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
-  bricks: '<rect width="18" height="14" x="3" y="5" rx="1"/><path d="M3 12h18"/><path d="M12 5v7"/><path d="M8 12v7"/><path d="M16 12v7"/>',
-  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+  spray: '<path d="M10 4h4v3h-4z"/><rect x="7" y="7" width="10" height="14" rx="2"/><path d="M17 5h3M17 3l3-1M17 7l3 1"/>',
+  roller: '<rect x="3" y="4" width="14" height="6" rx="1"/><path d="M17 7h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7v7"/>',
+  palette: '<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>'
 };
 
 function esc(str) {
@@ -69,13 +65,41 @@ function validateCatalogue() {
   }
 }
 
+function renderAwardCard(a) {
+  const verifyHtml = a.verifyUrl
+    ? `<a href="${esc(a.verifyUrl)}" target="_blank" rel="noopener noreferrer" class="award-verify-link">Verify on Asian Paints &rarr;</a>`
+    : "";
+  return `          <article class="award-card" data-award-id="${esc(a.id)}">
+            <div class="award-thumb-wrap">
+              <img src="${esc(a.image)}" alt="${esc(a.title_en)}" class="award-thumb" width="160" height="96" loading="lazy">
+            </div>
+            <div class="award-meta">
+              <span>${esc(a.issuer)}</span>
+              <span>${esc(a.year)}</span>
+            </div>
+            <h3>${esc(a.title_en)}</h3>
+            <p class="award-desc">${esc(a.desc_en)}</p>
+            ${verifyHtml}
+          </article>`;
+}
+
+function renderBrandCard(b) {
+  return `          <button type="button" class="brand-visual-card${b.verified ? " is-verified" : ""}" data-brand-name="${esc(b.name)}" data-filter-brand="${esc(b.filterKey)}">
+            <span class="brand-monogram" style="background:${esc(b.color)}" aria-hidden="true">${esc(b.short)}</span>
+            <span class="brand-visual-info">
+              <strong>${esc(b.name)}</strong>
+              <span>${esc(b.tag_en)}</span>
+            </span>
+          </button>`;
+}
+
 function renderDeptCard(d, prefix) {
   const searchStr = [d.name_en, d.name_hi, d.desc_en, d.desc_hi, d.items_en.join(" "), d.items_hi.join(" "), d.brands.join(" "), d.keywords].join(" ").toLowerCase();
   const tagsHtml = d.items_en.map((t) => `<span class="dept-item-tag">${esc(t)}</span>`).join("");
   const catHref = `${prefix}categories/${d.slug}/`;
   return `          <article class="dept-card${d.priority ? " is-priority" : ""}" data-dept-id="${esc(d.id)}" data-group="${esc(d.group)}" data-search="${esc(searchStr)}">
             <div class="dept-top">
-              <div class="dept-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[d.icon] || ICONS.wrench}</svg></div>
+              <div class="dept-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[d.icon] || ICONS.paint}</svg></div>
               <span class="dept-badge">${esc(d.badge_en)}</span>
             </div>
             <div>
@@ -158,15 +182,15 @@ ${jsonLdScripts}
         <img src="${prefix}assets/logo-icon.svg" alt="Sahu Hardware & Co. emblem" class="brand-mark" width="38" height="38">
         <div class="brand-text">
           <span class="brand-name" data-i18n="brand_name">SAHU HARDWARE &amp; CO.</span>
-          <span class="brand-sub" data-i18n="brand_sub">ESTD. 1935 · Kadamkuan, Patna</span>
+          <span class="brand-sub" data-i18n="brand_sub">ESTD. 1935 · Paint Shop, Kadamkuan</span>
         </div>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="${prefix}index.html" data-i18n="nav_home">Home</a>
-        <a href="${prefix}index.html#products" data-i18n="nav_products">Products</a>
+        <a href="${prefix}index.html#awards" data-i18n="nav_awards">Awards</a>
+        <a href="${prefix}index.html#products" data-i18n="nav_products">Paints</a>
         <a href="${prefix}index.html#brands" data-i18n="nav_brands">Brands</a>
-        <a href="${prefix}index.html#bulk" data-i18n="nav_bulk">Bulk Order</a>
         <a href="${prefix}index.html#contact" data-i18n="nav_contact">Visit Us</a>
       </nav>
 
@@ -190,25 +214,26 @@ ${bodyHtml}
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="${prefix}assets/logo-horizontal.webp" alt="Sahu Hardware & Co. Paints, Hardware, Building Materials" class="footer-logo" width="220" height="78">
-        <p data-i18n="footer_desc">SAHU HARDWARE &amp; CO. (साहू हार्डवेयर &amp; क.), ESTD. 1935. Kadamkuan, Patna, Bihar 800003.</p>
+        <img src="${prefix}assets/logo-horizontal.webp" alt="SAHU HARDWARE & CO. Paints & Coatings" class="footer-logo" width="220" height="78">
+        <p data-i18n="footer_desc">SAHU HARDWARE &amp; CO. (साहू हार्डवेयर &amp; क.), ESTD. 1935. Specialist Paint Shop opposite Bihar Hindi Sahitya Sammelan, Kadamkuan, Patna 800003.</p>
       </div>
       <div class="footer-col">
-        <h3 data-i18n="footer_cats">Key Departments</h3>
+        <h3 data-i18n="footer_cats">Paint Departments</h3>
         <ul>
-          <li><a href="${prefix}categories/paints/">Paints &amp; Painting Supplies</a></li>
-          <li><a href="${prefix}categories/waterproofing/">Waterproofing &amp; Chemicals</a></li>
-          <li><a href="${prefix}categories/plumbing/">Plumbing &amp; Pipe Fittings</a></li>
-          <li><a href="${prefix}categories/sanitaryware/">Bathroom &amp; Sanitaryware</a></li>
+          <li><a href="${prefix}categories/wall-paints/">Interior &amp; Exterior Wall Paints</a></li>
+          <li><a href="${prefix}categories/enamels-primers/">Enamels, Primers &amp; Wood Finishes</a></li>
+          <li><a href="${prefix}categories/wall-putty/">Wall Putty &amp; White Cement</a></li>
+          <li><a href="${prefix}categories/waterproofing/">Waterproofing Products</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h3 data-i18n="footer_contact">Contact</h3>
+        <h3 data-i18n="footer_contact">Contact &amp; Profiles</h3>
         <ul>
           <li><a href="tel:+918340652336">+91 8340652336</a></li>
           <li>GSTIN: 10AIMPK4019M1ZB</li>
-          <li data-i18n="footer_hours">9:00 AM - 9:00 PM</li>
-          <li data-i18n="footer_delivery">On-site delivery on enquiry</li>
+          <li><a href="${SAHU_CONFIG.linkedinUrl}" target="_blank" rel="noopener noreferrer">LinkedIn: Sahu Hardware &amp; Co.</a></li>
+          <li><a href="${SAHU_CONFIG.justdialUrl}" target="_blank" rel="noopener noreferrer">Justdial Store Profile</a></li>
+          <li><a href="${SAHU_CONFIG.housegyanUrl}" target="_blank" rel="noopener noreferrer" class="subtle-dir-link">Listed on HouseGyan</a></li>
         </ul>
       </div>
     </div>
@@ -225,7 +250,7 @@ ${bodyHtml}
     </a>
     <a href="${prefix}index.html#products" class="dock-item is-active" data-dock="products">
       <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-      <span data-i18n="dock_products">Products</span>
+      <span data-i18n="dock_products">Paints</span>
     </a>
     <a href="${prefix}index.html#search-box" class="dock-item" data-dock="search">
       <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -252,7 +277,7 @@ function generateCategoryPage(d, deptById) {
   const prefix = "../../";
   const canonical = `${SITE_URL}/categories/${d.slug}/`;
   const matchingProducts = SAHU_PRODUCTS.filter((p) => p.dept === d.id);
-  const relatedDepts = SAHU_DEPARTMENTS.filter((other) => other.id !== d.id && other.group === d.group).slice(0, 3);
+  const relatedDepts = SAHU_DEPARTMENTS.filter((other) => other.id !== d.id).slice(0, 4);
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -277,7 +302,7 @@ function generateCategoryPage(d, deptById) {
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Available in This Department</span>
-          <h2>Products &amp; Material Ranges</h2>
+          <h2>Paint Ranges &amp; Products</h2>
         </div>
         <div class="products-grid">
 ${matchingProducts.map((p) => renderProductCard(p, deptById, prefix)).join("\n")}
@@ -318,7 +343,7 @@ ${matchingProducts.map((p) => renderProductCard(p, deptById, prefix)).join("\n")
           <ul class="detail-list">
             ${d.items_en.map((item) => `<li>${esc(item)}</li>`).join("\n            ")}
           </ul>
-          <p class="detail-note">Brands / Availability: <strong>${esc(d.brands.join(" · "))}</strong></p>
+          <p class="detail-note">Brands: <strong>${esc(d.brands.join(" · "))}</strong></p>
         </article>
 
         <article class="detail-box">
@@ -326,7 +351,7 @@ ${matchingProducts.map((p) => renderProductCard(p, deptById, prefix)).join("\n")
           <ul class="detail-list">
             ${d.applications_en.map((app) => `<li>${esc(app)}</li>`).join("\n            ")}
           </ul>
-          <p class="detail-note">On-site delivery available on enquiry for contractor and local home orders in Patna.</p>
+          <p class="detail-note">Confirm shade availability, pack sizes, and current rates directly with SAHU HARDWARE &amp; CO., Kadamkuan.</p>
         </article>
       </div>
     </section>
@@ -337,7 +362,7 @@ ${matchingProducts.map((p) => renderProductCard(p, deptById, prefix)).join("\n")
       <div class="container">
         <div class="contact-panel">
           <h2 data-i18n="sub_order_h2">Order or Confirm Availability</h2>
-          <p class="section-sub">Visit Sahu Hardware &amp; Co., Main Road, Kadamkuan, Patna, Bihar 800003 (9:00 AM - 9:00 PM) or call/WhatsApp +91 ${SAHU_CONFIG.phoneDisplay} to confirm sizes, brands, and rates.</p>
+          <p class="section-sub">Visit SAHU HARDWARE &amp; CO., Opposite Bihar Hindi Sahitya Sammelan, Main Road, Kadamkuan, Patna 800003 (9:00 AM - 9:00 PM) or call/WhatsApp +91 ${SAHU_CONFIG.phoneDisplay}.</p>
           ${relatedLinks ? `<div class="brand-strip" style="margin-top:16px">${relatedLinks}</div>` : ""}
         </div>
       </div>
@@ -428,7 +453,7 @@ ${related.map((rp) => renderProductCard(rp, deptById, prefix)).join("\n")}
             <div class="detail-row"><dt>Brand / Range</dt><dd>${esc(p.brand)}</dd></div>
             <div class="detail-row"><dt>Department</dt><dd><a href="${prefix}categories/${d.slug}/">${esc(d.name_en)}</a></dd></div>
             <div class="detail-row"><dt>Pack Sizes &amp; Variants</dt><dd>${esc(p.spec_en)}</dd></div>
-            <div class="detail-row"><dt>Delivery</dt><dd>On-site delivery available on enquiry for contractor and local home orders</dd></div>
+            <div class="detail-row"><dt>Store</dt><dd>SAHU HARDWARE &amp; CO. (ESTD. 1935), Kadamkuan, Patna</dd></div>
           </dl>
         </article>
 
@@ -437,7 +462,7 @@ ${related.map((rp) => renderProductCard(rp, deptById, prefix)).join("\n")}
           <ul class="detail-list">
             ${(p.applications_en || [p.use_en]).map((a) => `<li>${esc(a)}</li>`).join("\n            ")}
           </ul>
-          <p class="detail-note">Actual suitability and specifications should follow the manufacturer's instructions. Contact Sahu Hardware &amp; Co., Kadamkuan, Patna (9:00 AM - 9:00 PM) to confirm stock.</p>
+          <p class="detail-note">Actual suitability and specifications should follow the manufacturer's instructions. Contact SAHU HARDWARE &amp; CO. (9:00 AM - 9:00 PM) to confirm shade and stock.</p>
         </article>
       </div>
     </section>
@@ -458,23 +483,20 @@ function main() {
   validateCatalogue();
   const deptById = new Map(SAHU_DEPARTMENTS.map((d) => [d.id, d]));
 
-  // 1. Update index.html between marker comments
   const indexPath = path.join(ROOT, "index.html");
   let indexHtml = fs.readFileSync(indexPath, "utf8");
+
+  const awardsBlock = `<!-- GENERATED:AWARDS:START -->\n${SAHU_AWARDS.map(renderAwardCard).join("\n")}\n        <!-- GENERATED:AWARDS:END -->`;
+  const brandsBlock = `<!-- GENERATED:BRANDS:START -->\n${SAHU_BRANDS.map(renderBrandCard).join("\n")}\n        <!-- GENERATED:BRANDS:END -->`;
   const deptsBlock = `<!-- GENERATED:DEPARTMENTS:START -->\n${SAHU_DEPARTMENTS.map((d) => renderDeptCard(d, "")).join("\n")}\n        <!-- GENERATED:DEPARTMENTS:END -->`;
   const prodsBlock = `<!-- GENERATED:PRODUCTS:START -->\n${SAHU_PRODUCTS.map((p) => renderProductCard(p, deptById, "")).join("\n")}\n        <!-- GENERATED:PRODUCTS:END -->`;
 
-  indexHtml = indexHtml.replace(
-    /<!-- GENERATED:DEPARTMENTS:START -->[\s\S]*?<!-- GENERATED:DEPARTMENTS:END -->/,
-    deptsBlock
-  );
-  indexHtml = indexHtml.replace(
-    /<!-- GENERATED:PRODUCTS:START -->[\s\S]*?<!-- GENERATED:PRODUCTS:END -->/,
-    prodsBlock
-  );
+  indexHtml = indexHtml.replace(/<!-- GENERATED:AWARDS:START -->[\s\S]*?<!-- GENERATED:AWARDS:END -->/, awardsBlock);
+  indexHtml = indexHtml.replace(/<!-- GENERATED:BRANDS:START -->[\s\S]*?<!-- GENERATED:BRANDS:END -->/, brandsBlock);
+  indexHtml = indexHtml.replace(/<!-- GENERATED:DEPARTMENTS:START -->[\s\S]*?<!-- GENERATED:DEPARTMENTS:END -->/, deptsBlock);
+  indexHtml = indexHtml.replace(/<!-- GENERATED:PRODUCTS:START -->[\s\S]*?<!-- GENERATED:PRODUCTS:END -->/, prodsBlock);
   fs.writeFileSync(indexPath, indexHtml, "utf8");
 
-  // 2. Generate category pages
   const urls = [{ loc: `${SITE_URL}/`, changefreq: "weekly", priority: "1.0" }];
   for (const d of SAHU_DEPARTMENTS) {
     const dir = path.join(ROOT, "categories", d.slug);
@@ -483,7 +505,6 @@ function main() {
     urls.push({ loc: `${SITE_URL}/categories/${d.slug}/`, changefreq: "weekly", priority: "0.9" });
   }
 
-  // 3. Generate product pages (for hasPage: true records)
   let productPageCount = 0;
   for (const p of SAHU_PRODUCTS) {
     if (!p.hasPage) continue;
@@ -494,7 +515,6 @@ function main() {
     productPageCount++;
   }
 
-  // 4. Generate sitemap.xml
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
@@ -515,6 +535,8 @@ ${urls
     JSON.stringify(
       {
         status: "ok",
+        awardsPrerendered: SAHU_AWARDS.length,
+        brandsPrerendered: SAHU_BRANDS.length,
         departmentsPrerendered: SAHU_DEPARTMENTS.length,
         productsPrerendered: SAHU_PRODUCTS.length,
         categoryPagesGenerated: SAHU_DEPARTMENTS.length,
