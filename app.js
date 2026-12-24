@@ -392,15 +392,15 @@
     });
   });
 
-  // Mark paint wipe reveal as seen for this browser session and remove overlay after 560ms
+  // Mark paint wipe reveal as seen on this device and remove overlay after 1.6s
   const paintReveal = document.getElementById("paint-reveal");
   if (paintReveal) {
     try {
-      sessionStorage.setItem("sahu_paint_wipe_seen", "1");
+      localStorage.setItem("sahu_paint_wipe_seen", "1");
     } catch (_) {}
     setTimeout(() => {
       paintReveal.remove();
-    }, 600);
+    }, 1600);
   }
 
   // Awards 1-at-a-time auto-playing carousel (4s interval, pauses on user interaction, resumes when untouched)

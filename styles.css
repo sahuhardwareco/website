@@ -33,7 +33,7 @@
   --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Multi-Colour Liquid Paint Wipe Reveal (easily adjustable) */
-  --paint-wipe-duration: 520ms;
+  --paint-wipe-duration: 1500ms;
   --paint-ivory: #f5f1e8;
   --paint-terracotta: #c66b4e;
   --paint-teal: #245b60;
@@ -123,24 +123,24 @@ html.no-paint-wipe .paint-reveal {
   will-change: transform;
 }
 
-.layer-ivory { fill: var(--paint-ivory); animation: paintSweep var(--paint-wipe-duration) cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards; }
-.layer-blue { fill: var(--paint-blue); animation: paintSweep calc(var(--paint-wipe-duration) * 0.94) cubic-bezier(0.22, 1, 0.36, 1) 25ms forwards; }
-.layer-sage { fill: var(--paint-sage); animation: paintSweep calc(var(--paint-wipe-duration) * 0.88) cubic-bezier(0.22, 1, 0.36, 1) 50ms forwards; }
-.layer-mustard { fill: var(--paint-mustard); animation: paintSweep calc(var(--paint-wipe-duration) * 0.82) cubic-bezier(0.22, 1, 0.36, 1) 75ms forwards; }
-.layer-terracotta { fill: var(--paint-terracotta); animation: paintSweep calc(var(--paint-wipe-duration) * 0.76) cubic-bezier(0.22, 1, 0.36, 1) 95ms forwards; }
-.layer-teal { fill: var(--paint-teal); animation: paintSweep calc(var(--paint-wipe-duration) * 0.70) cubic-bezier(0.22, 1, 0.36, 1) 115ms forwards; }
+.layer-ivory { fill: var(--paint-ivory); animation: paintSweep calc(var(--paint-wipe-duration) * 0.92) cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards; }
+.layer-blue { fill: var(--paint-blue); animation: paintSweep calc(var(--paint-wipe-duration) * 0.88) cubic-bezier(0.22, 1, 0.36, 1) 90ms forwards; }
+.layer-sage { fill: var(--paint-sage); animation: paintSweep calc(var(--paint-wipe-duration) * 0.84) cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards; }
+.layer-mustard { fill: var(--paint-mustard); animation: paintSweep calc(var(--paint-wipe-duration) * 0.80) cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards; }
+.layer-terracotta { fill: var(--paint-terracotta); animation: paintSweep calc(var(--paint-wipe-duration) * 0.76) cubic-bezier(0.22, 1, 0.36, 1) 330ms forwards; }
+.layer-teal { fill: var(--paint-teal); animation: paintSweep calc(var(--paint-wipe-duration) * 0.72) cubic-bezier(0.22, 1, 0.36, 1) 400ms forwards; }
 
 @keyframes paintSweep {
   0% {
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(118%, 0, 0);
+    transform: translate3d(140%, 0, 0);
   }
 }
 
 @keyframes paintOverlayFade {
-  0%, 82% {
+  0%, 90% {
     opacity: 1;
     visibility: visible;
   }

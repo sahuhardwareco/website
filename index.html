@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="styles.css">
   <script>
     try {
-      if (sessionStorage.getItem("sahu_paint_wipe_seen") === "1") {
+      if (localStorage.getItem("sahu_paint_wipe_seen") === "1") {
         document.documentElement.classList.add("no-paint-wipe");
       }
     } catch (e) {}
