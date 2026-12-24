@@ -230,9 +230,109 @@
 
         <div class="hero-visual">
           <div class="crest-card">
-            <img src="assets/logo-icon.svg" alt="Sahu Hardware & Co. icon" class="crest-img" width="120" height="120" fetchpriority="high">
+            <div class="crest-svg-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   viewBox="0 0 700 480"
+                   width="100%"
+                   role="img"
+                   aria-label="Luxury paint tin and artisan paintbrush illustration">
+                <defs>
+                  <linearGradient id="tin" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#77736B"/>
+                    <stop offset=".18" stop-color="#E5DED0"/>
+                    <stop offset=".48" stop-color="#B9AD98"/>
+                    <stop offset=".78" stop-color="#F1E9D9"/>
+                    <stop offset="1" stop-color="#817968"/>
+                  </linearGradient>
+                  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#F2D9A0"/>
+                    <stop offset=".45" stop-color="#AE8650"/>
+                    <stop offset="1" stop-color="#EBD09B"/>
+                  </linearGradient>
+                  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#5C3925"/>
+                    <stop offset=".45" stop-color="#C18B55"/>
+                    <stop offset="1" stop-color="#70472E"/>
+                  </linearGradient>
+                  <linearGradient id="paint" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#A95D48"/>
+                    <stop offset=".5" stop-color="#D18B6A"/>
+                    <stop offset="1" stop-color="#A95D48"/>
+                  </linearGradient>
+                  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="9"/>
+                  </filter>
+                  <style>
+                    .brush {
+                      transform-box: view-box;
+                      transform-origin: 520px 270px;
+                      animation: brushMove 2.8s ease-in-out infinite;
+                    }
+                    .paint-line {
+                      stroke-dasharray: 420;
+                      stroke-dashoffset: 420;
+                      animation: paintDraw 2.8s ease-in-out infinite;
+                    }
+                    .shine {
+                      animation: shimmer 3s ease-in-out infinite;
+                    }
+                    @keyframes brushMove {
+                      0%, 15% { transform: rotate(0deg) translateY(0); }
+                      45%, 65% { transform: rotate(-5deg) translateY(8px); }
+                      90%, 100% { transform: rotate(0deg) translateY(0); }
+                    }
+                    @keyframes paintDraw {
+                      0%, 18% { stroke-dashoffset: 420; opacity: 0; }
+                      35% { opacity: 1; }
+                      68%, 100% { stroke-dashoffset: 0; opacity: 1; }
+                    }
+                    @keyframes shimmer {
+                      0%, 100% { opacity: .3; }
+                      50% { opacity: .85; }
+                    }
+                    @media (prefers-reduced-motion: reduce) {
+                      .brush, .paint-line, .shine { animation: none; }
+                      .paint-line { stroke-dashoffset: 0; opacity: 1; }
+                    }
+                  </style>
+                </defs>
+                <ellipse cx="330" cy="411" rx="190" ry="16" fill="#28231E" opacity=".13" filter="url(#shadow)"/>
+                <path class="paint-line" d="M105 380 C190 357 255 389 340 367 S475 350 580 374" fill="none" stroke="url(#paint)" stroke-width="13" stroke-linecap="round"/>
+                <g>
+                  <path d="M195 158 L455 158 L438 366 Q435 383 417 383 L233 383 Q215 383 212 366 Z" fill="url(#tin)" stroke="#8E816C" stroke-width="2"/>
+                  <path d="M195 158 L230 158 L247 383 L233 383 Q215 383 212 366 Z" fill="#716C62" opacity=".25"/>
+                  <ellipse cx="325" cy="158" rx="130" ry="25" fill="#C7BDAA" stroke="#776D5D" stroke-width="2"/>
+                  <ellipse cx="325" cy="156" rx="116" ry="16" fill="#EAE3D6" stroke="#A99A83" stroke-width="1.5"/>
+                  <ellipse cx="325" cy="156" rx="91" ry="10" fill="#8E8779" opacity=".25"/>
+                  <path d="M212 362 Q325 386 438 362" fill="none" stroke="#827665" stroke-width="5"/>
+                  <rect x="225" y="218" width="200" height="112" rx="2" fill="#292A27"/>
+                  <rect x="233" y="226" width="184" height="96" fill="none" stroke="url(#gold)" stroke-width="1"/>
+                  <text x="325" y="264" text-anchor="middle" fill="#F0E4CC" font-family="Georgia, serif" font-size="28" letter-spacing="5">SAHU</text>
+                  <path d="M270 276 H380" stroke="url(#gold)" stroke-width="1"/>
+                  <text x="325" y="294" text-anchor="middle" fill="#D9C6A3" font-family="Arial, sans-serif" font-size="10" letter-spacing="4">PAINTS</text>
+                  <text x="325" y="310" text-anchor="middle" fill="#C7BBA7" font-family="Arial, sans-serif" font-size="6" letter-spacing="2">THE ART OF COLOUR</text>
+                  <path d="M216 176 L232 352" stroke="#FFF8E9" stroke-width="3" opacity=".35"/>
+                  <path d="M426 176 L412 352" stroke="#FFF8E9" stroke-width="2" opacity=".4"/>
+                </g>
+                <g class="brush">
+                  <path d="M488 55 Q494 48 502 54 L530 69 Q537 74 533 83 L422 280 L400 267 Z" fill="url(#wood)" stroke="#553C2B" stroke-width="2"/>
+                  <path d="M498 65 L518 77 L416 258" stroke="#E9C28C" stroke-width="3" opacity=".5" fill="none"/>
+                  <path d="M405 253 L440 272 L419 313 L385 294 Z" fill="url(#gold)" stroke="#92734C" stroke-width="2"/>
+                  <path d="M399 264 L431 282 M393 276 L425 295" stroke="#F9E6BB" stroke-width="2" opacity=".7"/>
+                  <path d="M385 294 L419 313 L402 352 Q397 365 386 362 L348 339 Q340 332 349 322 Z" fill="#4A3327" stroke="#39291F" stroke-width="2"/>
+                  <path d="M384 298 L361 334 M394 304 L372 342 M403 309 L382 351 M412 315 L396 357" stroke="#B68B60" stroke-width="2" opacity=".8" fill="none"/>
+                  <path d="M349 324 Q365 319 386 339 Q399 348 402 361 Q383 369 368 354 Q353 343 349 324" fill="#B86B50" opacity=".95"/>
+                </g>
+                <g class="shine" fill="url(#gold)">
+                  <path d="M520 143 L524 155 L536 159 L524 163 L520 175 L516 163 L504 159 L516 155 Z"/>
+                  <circle cx="163" cy="210" r="3"/>
+                  <circle cx="490" cy="340" r="2"/>
+                </g>
+              </svg>
+            </div>
             <div class="crest-caption">
-              <span data-i18n="crest_caption">Opp. Bihar Hindi Sahitya Sammelan · 9:00 AM - 9:00 PM</span>
+              <span data-i18n="crest_addr">Opp. Bihar Hindi Sahitya Sammelan</span><br>
+              <span>9:00 AM - 9:00 PM</span>
             </div>
           </div>
         </div>
@@ -260,140 +360,140 @@
         <!-- GENERATED:AWARDS:START -->
           <article class="award-card" data-award-id="asian-paints-dealer-2026-27">
             <div class="award-thumb-wrap">
-              <img src="assets/awards/asian-paints-dealer-2026-27.webp" alt="Asian Paints Authorised Dealer (2026-27)" class="award-thumb" width="160" height="96" loading="lazy">
+              <img src="assets/awards/asian-paints-dealer-2026-27.webp" alt="Asian Paints Authorised Dealer" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
             <div class="award-body">
               <div class="award-meta">
                 <span>Asian Paints Ltd.</span>
                 <span>Apr 2026 - Mar 2027</span>
               </div>
-              <h3>Asian Paints Authorised Dealer (2026-27)</h3>
+              <h3>Asian Paints Authorised Dealer</h3>
               <p class="award-desc">Active Certificate of Dealership with QR Mark of Authenticity issued to Sahu Hardware &amp; Co., Patna.</p>
               <a href="https://www.asianpaints.com/dealer-info.html?q=~572112~2324bel82788&amp;utm_source=DR_CERT&amp;cid=QR_DC" target="_blank" rel="noopener noreferrer" class="award-verify-link">Verify on Asian Paints &rarr;</a>
             </div>
           </article>
           <article class="award-card" data-award-id="jsw-dulux-dealer-2026-27">
             <div class="award-thumb-wrap">
-              <img src="assets/awards/jsw-dulux-dealer-2026-27.webp" alt="JSW Dulux Authorised Dealer (2026-27)" class="award-thumb" width="160" height="96" loading="lazy">
+              <img src="assets/awards/jsw-dulux-dealer-2026-27.webp" alt="JSW Dulux Authorised Dealer" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
             <div class="award-body">
               <div class="award-meta">
                 <span>JSW Dulux (East Region)</span>
                 <span>2026 - 2027</span>
               </div>
-              <h3>JSW Dulux Authorised Dealer (2026-27)</h3>
+              <h3>JSW Dulux Authorised Dealer</h3>
               <p class="award-desc">Official Authorised Dealer plaque for JSW Dulux decorative paints in the East region.</p>
               
             </div>
           </article>
           <article class="award-card" data-award-id="berger-classic-gold-card-club-2025-26">
             <div class="award-thumb-wrap">
-              <img src="assets/awards/berger-classic-gold-card-club-2025-26.webp" alt="Berger Classic Gold Card Club (2025-26)" class="award-thumb" width="160" height="96" loading="lazy">
+              <img src="assets/awards/berger-classic-gold-card-club-2025-26.webp" alt="Berger Classic Gold Card Club" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
             <div class="award-body">
               <div class="award-meta">
                 <span>Berger Paints India Ltd.</span>
                 <span>2025 - 2026</span>
               </div>
-              <h3>Berger Classic Gold Card Club (2025-26)</h3>
+              <h3>Berger Classic Gold Card Club</h3>
               <p class="award-desc">MD-signed welcome frame honoring Sahu Hardware &amp; Co. in the Classic Gold Card Club and Dubai &amp; Abu Dhabi tour.</p>
               
             </div>
           </article>
           <article class="award-card" data-award-id="berger-gold-card-2024-25">
             <div class="award-thumb-wrap">
-              <img src="assets/awards/berger-gold-card-2024-25.webp" alt="Berger Classic Gold Card Trophy (2024-25)" class="award-thumb" width="160" height="96" loading="lazy">
+              <img src="assets/awards/berger-gold-card-2024-25.webp" alt="Berger Classic Gold Card Trophy" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
             <div class="award-body">
               <div class="award-meta">
                 <span>Berger Paints India Ltd. (E2-BHR)</span>
                 <span>2024 - 2025</span>
               </div>
-              <h3>Berger Classic Gold Card Trophy (2024-25)</h3>
+              <h3>Berger Classic Gold Card Trophy</h3>
               <p class="award-desc">Elite regional trade trophy recognizing Sahu Hardware &amp; Co., Patna in the Bihar (E2-BHR) territory.</p>
               
             </div>
           </article>
           <article class="award-card" data-award-id="birla-opus-dealer-2025-26">
             <div class="award-thumb-wrap">
-              <img src="assets/awards/birla-opus-dealer-2025-26.webp" alt="Birla Opus Authorised Dealer (2025-26)" class="award-thumb" width="160" height="96" loading="lazy">
+              <img src="assets/awards/birla-opus-dealer-2025-26.webp" alt="Birla Opus Authorised Dealer" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
             <div class="award-body">
               <div class="award-meta">
                 <span>Grasim Industries (Aditya Birla)</span>
                 <span>2025 - 2026</span>
               </div>
-              <h3>Birla Opus Authorised Dealer (2025-26)</h3>
+              <h3>Birla Opus Authorised Dealer</h3>
               <p class="award-desc">Authorised Dealer certificate issued to Sahu Hardware &amp; Co. by Birla Paints Division.</p>
               
             </div>
           </article>
           <article class="award-card" data-award-id="asian-paints-privilege-2022-23">
             <div class="award-thumb-wrap">
-              <img src="assets/awards/asian-paints-privilege-2022-23.webp" alt="Asian Paints Classic Privilege Club (2022-23)" class="award-thumb" width="160" height="96" loading="lazy">
+              <img src="assets/awards/asian-paints-privilege-2022-23.webp" alt="Asian Paints Classic Privilege Club" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
             <div class="award-body">
               <div class="award-meta">
                 <span>Asian Paints Ltd.</span>
                 <span>2022 - 2023</span>
               </div>
-              <h3>Asian Paints Classic Privilege Club (2022-23)</h3>
+              <h3>Asian Paints Classic Privilege Club</h3>
               <p class="award-desc">Third consecutive year of Classic Member qualification in Asian Paints' loyalty club.</p>
               
             </div>
           </article>
           <article class="award-card" data-award-id="asian-paints-copper-plaque-2021-22">
             <div class="award-thumb-wrap">
-              <img src="assets/awards/asian-paints-copper-plaque-2021-22.webp" alt="Asian Paints Copper Privilege Plaque (2021-22)" class="award-thumb" width="160" height="96" loading="lazy">
+              <img src="assets/awards/asian-paints-copper-plaque-2021-22.webp" alt="Asian Paints Copper Privilege Plaque" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
             <div class="award-body">
               <div class="award-meta">
                 <span>Asian Paints Ltd.</span>
                 <span>2021 - 2022</span>
               </div>
-              <h3>Asian Paints Copper Privilege Plaque (2021-22)</h3>
+              <h3>Asian Paints Copper Privilege Plaque</h3>
               <p class="award-desc">Copper membership plaque co-signed by Asian Paints national retail leadership.</p>
               
             </div>
           </article>
           <article class="award-card" data-award-id="asian-paints-privilege-2021-22">
             <div class="award-thumb-wrap">
-              <img src="assets/awards/asian-paints-privilege-2021-22.webp" alt="Asian Paints Privilege Club Trophy (2021-22)" class="award-thumb" width="160" height="96" loading="lazy">
+              <img src="assets/awards/asian-paints-privilege-2021-22.webp" alt="Asian Paints Privilege Club Trophy" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
             <div class="award-body">
               <div class="award-meta">
                 <span>Asian Paints Ltd.</span>
                 <span>2021 - 2022</span>
               </div>
-              <h3>Asian Paints Privilege Club Trophy (2021-22)</h3>
+              <h3>Asian Paints Privilege Club Trophy</h3>
               <p class="award-desc">Second consecutive year Classic Member column trophy awarded to Sahu Hardware &amp; Co.</p>
               
             </div>
           </article>
           <article class="award-card" data-award-id="asian-paints-privilege-2020-21">
             <div class="award-thumb-wrap">
-              <img src="assets/awards/asian-paints-privilege-2020-21.webp" alt="Asian Paints Privilege Club Trophy (2020-21)" class="award-thumb" width="160" height="96" loading="lazy">
+              <img src="assets/awards/asian-paints-privilege-2020-21.webp" alt="Asian Paints Privilege Club Trophy" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
             <div class="award-body">
               <div class="award-meta">
                 <span>Asian Paints Ltd.</span>
                 <span>2020 - 2021</span>
               </div>
-              <h3>Asian Paints Privilege Club Trophy (2020-21)</h3>
+              <h3>Asian Paints Privilege Club Trophy</h3>
               <p class="award-desc">Classic Member recognition earned during the challenging 2020-21 retail cycle.</p>
               
             </div>
           </article>
           <article class="award-card" data-award-id="bihar-positive-achiever-2017">
             <div class="award-thumb-wrap">
-              <img src="assets/awards/bihar-positive-achiever-2017.webp" alt="Esteemed Achiever, Navodbhav 2017" class="award-thumb" width="160" height="96" loading="lazy">
+              <img src="assets/awards/bihar-positive-achiever-2017.webp" alt="Esteemed Achiever, Navodbhav" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
             <div class="award-body">
               <div class="award-meta">
                 <span>Bihar Positive (SK Memorial Hall, Patna)</span>
                 <span>Dec 2017</span>
               </div>
-              <h3>Esteemed Achiever, Navodbhav 2017</h3>
+              <h3>Esteemed Achiever, Navodbhav</h3>
               <p class="award-desc">Regional civic and business recognition presented at SK Memorial Hall, Patna.</p>
               
             </div>

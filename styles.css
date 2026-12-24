@@ -525,20 +525,26 @@ html.no-paint-wipe .paint-reveal {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.22);
 }
 
-.crest-img {
-  width: 60px;
-  height: 60px;
-  border-radius: 10px;
+.crest-svg-wrap {
+  width: 96px;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crest-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .crest-caption {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: block;
   min-width: 0;
-  font-size: 0.8rem;
-  color: rgba(240, 244, 248, 0.88);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(240, 244, 248, 0.9);
 }
 
 .crest-title-mobile {
@@ -626,13 +632,10 @@ html.no-paint-wipe .paint-reveal {
 
 .award-thumb-wrap {
   height: 118px;
-  border-radius: 10px;
-  background: #f3f1eb;
-  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 4px 8px;
   overflow: hidden;
 }
 
@@ -1703,15 +1706,14 @@ html.no-paint-wipe .paint-reveal {
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 240px;
+    max-width: 310px;
     padding: 18px;
     border-radius: var(--radius-lg);
   }
 
-  .crest-img {
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
+  .crest-svg-wrap {
+    width: 100%;
+    max-width: 240px;
   }
 
   .award-card {
