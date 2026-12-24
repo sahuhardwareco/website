@@ -65,6 +65,20 @@ function validateCatalogue() {
   }
 }
 
+const BRAND_SVGS = {
+  "Asian Paints": '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 26c0-6.5 4.8-11 10.5-11 4.2 0 7.5 2.4 7.5 6.4 0 3.7-2.8 6.6-6.6 6.6-3.2 0-5.4-2-5.4-4.7 0-2.5 2-4.3 4.5-4.3 2 0 3.5 1.3 3.5 3.1" fill="none" stroke="#B8293D" stroke-width="3.6" stroke-linecap="round"/><circle cx="20.5" cy="10.5" r="2.6" fill="#F59E0B"/></svg>',
+  "Berger Paints": '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 25c5-9 13-14 25-13-4 4-8 7-13 9 5-1 10 0 14 2-7 3-16 4-26 2z" fill="#155799"/><path d="M9 28c6 1 13 0 21-2" stroke="#E85D04" stroke-width="2.8" stroke-linecap="round"/></svg>',
+  "JSW Dulux": '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 16c6-6 15-7 25-3-7 0-14 3-19 8 6-2 13-2 20 1-8 3-18 4-26-6z" fill="#003B73"/><path d="M8 14c7-5 15-5 24-1" fill="none" stroke="#D32F2F" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  "Birla Opus": '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="14" r="5.5" fill="#16A34A"/><circle cx="26" cy="14" r="5.5" fill="#EAB308"/><circle cx="14" cy="26" r="5.5" fill="#7C3AED"/><circle cx="26" cy="26" r="5.5" fill="#EA580C"/></svg>',
+  "Kansai Nerolac": '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="5" fill="#C62828"/><path d="M12 24c4-6 11-9 16-8-4 2-7 5-9 8" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/></svg>',
+  "Dr. Fixit": '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c5 6.8 9 11.4 9 16.2a9 9 0 1 1-18 0C11 17.4 15 12.8 20 6z" fill="#E65100"/><path d="M16 23a4 4 0 0 0 4 4" fill="none" stroke="#FFF3E0" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  "Birla White": '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#1B4332"/><path d="M20 10l2.4 7.2 7.6.1-6.1 4.5 2.3 7.2L20 24.6 13.8 29l2.3-7.2-6.1-4.5 7.6-.1z" fill="#FDE68A"/></svg>',
+  "JK Cement Putty": '<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,6 33,14 33,28 20,34 7,28 7,14" fill="#283593"/><path d="M13 21h14M20 13v14" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/></svg>',
+  "Fevicol & Araldite": '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28c0-6 4-11 9-15 4 4 7 9 7 15a8 8 0 0 1-16 0z" fill="#0277BD"/><circle cx="20" cy="25" r="3" fill="#FFFFFF"/></svg>',
+  "Sika": '<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,7 34,31 6,31" fill="#FACC15" stroke="#B71C1C" stroke-width="2.5"/></svg>',
+  "CUMI & 3M": '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="10" width="26" height="20" rx="4" fill="#AD1457"/><circle cx="15" cy="20" r="4" fill="#FFFFFF"/><circle cx="25" cy="20" r="4" fill="#FDE047"/></svg>'
+};
+
 function renderAwardCard(a) {
   const verifyHtml = a.verifyUrl
     ? `<a href="${esc(a.verifyUrl)}" target="_blank" rel="noopener noreferrer" class="award-verify-link">Verify on Asian Paints &rarr;</a>`
@@ -73,19 +87,23 @@ function renderAwardCard(a) {
             <div class="award-thumb-wrap">
               <img src="${esc(a.image)}" alt="${esc(a.title_en)}" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>${esc(a.issuer)}</span>
-              <span>${esc(a.year)}</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>${esc(a.issuer)}</span>
+                <span>${esc(a.year)}</span>
+              </div>
+              <h3>${esc(a.title_en)}</h3>
+              <p class="award-desc">${esc(a.desc_en)}</p>
+              ${verifyHtml}
             </div>
-            <h3>${esc(a.title_en)}</h3>
-            <p class="award-desc">${esc(a.desc_en)}</p>
-            ${verifyHtml}
           </article>`;
 }
 
 function renderBrandCard(b) {
+  const svg = BRAND_SVGS[b.name];
+  const markHtml = svg ? `<span class="brand-mark-svg">${svg}</span>` : "";
   return `          <button type="button" class="brand-visual-card${b.verified ? " is-verified" : ""}" data-brand-name="${esc(b.name)}" data-filter-brand="${esc(b.filterKey)}">
-            <span class="brand-monogram" style="background:${esc(b.color)}" aria-hidden="true">${esc(b.short)}</span>
+            ${markHtml}
             <span class="brand-visual-info">
               <strong>${esc(b.name)}</strong>
               <span>${esc(b.tag_en)}</span>
@@ -179,11 +197,7 @@ ${jsonLdScripts}
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="${prefix}index.html" class="brand-lockup" aria-label="Sahu Hardware & Co. Home">
-        <img src="${prefix}assets/logo-icon.svg" alt="Sahu Hardware & Co. emblem" class="brand-mark" width="38" height="38">
-        <div class="brand-text">
-          <span class="brand-name" data-i18n="brand_name">SAHU HARDWARE &amp; CO.</span>
-          <span class="brand-sub" data-i18n="brand_sub">ESTD. 1935 · Paint Shop, Kadamkuan</span>
-        </div>
+        <img src="${prefix}assets/logo-icon.svg" alt="Sahu Hardware & Co. icon" class="brand-mark" width="38" height="38">
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">

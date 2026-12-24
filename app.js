@@ -392,13 +392,116 @@
     });
   });
 
-  // Awards carousel scroll buttons
+  // Mark paint wipe reveal as seen for this browser session and remove overlay after 560ms
+  const paintReveal = document.getElementById("paint-reveal");
+  if (paintReveal) {
+    try {
+      sessionStorage.setItem("sahu_paint_wipe_seen", "1");
+    } catch (_) {}
+    setTimeout(() => {
+      paintReveal.remove();
+    }, 600);
+  }
+
+  // Awards 1-at-a-time auto-playing carousel (4s interval, pauses on user interaction, resumes when untouched)
   const awardsTrack = document.getElementById("awards-track");
+  const awardsDotsWrap = document.getElementById("awards-dots");
   const awardsPrev = document.getElementById("awards-prev");
   const awardsNext = document.getElementById("awards-next");
-  if (awardsTrack && awardsPrev && awardsNext) {
-    awardsPrev.addEventListener("click", () => awardsTrack.scrollBy({ left: -270, behavior: "smooth" }));
-    awardsNext.addEventListener("click", () => awardsTrack.scrollBy({ left: 270, behavior: "smooth" }));
+
+  if (awardsTrack) {
+    const slides = [...awardsTrack.querySelectorAll(".award-card")];
+    let currentSlide = 0;
+    let autoTimer = null;
+    let resumeTimer = null;
+    let scrollSyncTimer = null;
+
+    if (awardsDotsWrap && slides.length > 0) {
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "award-dot" + (idx === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", "View award " + (idx + 1));
+        dot.addEventListener("click", () => {
+          goToSlide(idx);
+          pauseAndResume();
+        });
+        awardsDotsWrap.appendChild(dot);
+      });
+    }
+
+    function updateDots(index) {
+      if (!awardsDotsWrap) return;
+      awardsDotsWrap.querySelectorAll(".award-dot").forEach((dot, idx) => {
+        dot.classList.toggle("is-active", idx === index);
+      });
+    }
+
+    function goToSlide(index) {
+      if (slides.length === 0) return;
+      currentSlide = (index + slides.length) % slides.length;
+      const targetLeft = currentSlide * awardsTrack.clientWidth;
+      awardsTrack.scrollTo({ left: targetLeft, behavior: "smooth" });
+      updateDots(currentSlide);
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      autoTimer = setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 4000);
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function pauseAndResume() {
+      stopAuto();
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        startAuto();
+      }, 4000);
+    }
+
+    if (awardsPrev) {
+      awardsPrev.addEventListener("click", () => {
+        goToSlide(currentSlide - 1);
+        pauseAndResume();
+      });
+    }
+    if (awardsNext) {
+      awardsNext.addEventListener("click", () => {
+        goToSlide(currentSlide + 1);
+        pauseAndResume();
+      });
+    }
+
+    ["touchstart", "pointerdown", "wheel"].forEach((evt) => {
+      awardsTrack.addEventListener(evt, pauseAndResume, { passive: true });
+    });
+
+    awardsTrack.addEventListener(
+      "scroll",
+      () => {
+        if (scrollSyncTimer) clearTimeout(scrollSyncTimer);
+        scrollSyncTimer = setTimeout(() => {
+          const w = awardsTrack.clientWidth || 1;
+          const idx = Math.round(awardsTrack.scrollLeft / w);
+          if (idx >= 0 && idx < slides.length) {
+            currentSlide = idx;
+            updateDots(currentSlide);
+          }
+        }, 90);
+      },
+      { passive: true }
+    );
+
+    startAuto();
   }
 
   function setFilter(filterKey) {

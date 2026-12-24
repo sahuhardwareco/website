@@ -49,6 +49,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      if (sessionStorage.getItem("sahu_paint_wipe_seen") === "1") {
+        document.documentElement.classList.add("no-paint-wipe");
+      }
+    } catch (e) {}
+  </script>
 
   <!-- LocalBusiness / Store Structured Data -->
   <script type="application/ld+json">
@@ -128,17 +135,25 @@
   </script>
 </head>
 <body>
+  <!-- Multi-Colour Liquid Paint Wipe Reveal (runs once per session, ~520ms) -->
+  <div class="paint-reveal" id="paint-reveal" aria-hidden="true">
+    <svg class="paint-reveal-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <path class="paint-layer layer-ivory" d="M-120,-40 L1560,-40 C1500,140 1620,300 1520,480 C1610,660 1490,800 1560,940 L-120,940 C-60,740 -160,540 -80,340 C-170,160 -50,40 -120,-40 Z" />
+      <path class="paint-layer layer-blue" d="M-180,-40 L1520,-40 C1420,130 1560,290 1440,460 C1550,640 1400,790 1500,940 L-180,940 C-90,720 -200,520 -110,320 C-190,150 -80,30 -180,-40 Z" />
+      <path class="paint-layer layer-sage" d="M-220,-40 L1480,-40 C1380,150 1520,320 1400,490 C1510,670 1370,810 1460,940 L-220,940 C-130,730 -230,530 -140,330 C-220,160 -110,40 -220,-40 Z" />
+      <path class="paint-layer layer-mustard" d="M-260,-40 L1440,-40 C1340,120 1470,290 1350,470 C1450,650 1320,790 1410,940 L-260,940 C-160,740 -260,540 -170,340 C-250,170 -140,50 -260,-40 Z" />
+      <path class="paint-layer layer-terracotta" d="M-300,-40 L1390,-40 C1280,140 1420,310 1300,480 C1410,660 1280,800 1360,940 L-300,940 C-200,730 -300,530 -210,330 C-290,160 -180,40 -300,-40 Z" />
+      <path class="paint-layer layer-teal" d="M-340,-40 L1340,-40 C1240,150 1370,320 1250,490 C1350,670 1220,810 1310,940 L-340,940 C-240,740 -340,540 -250,340 C-330,170 -220,50 -340,-40 Z" />
+    </svg>
+  </div>
+
   <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
 
-  <!-- Sticky Liquid-Glass Top Header -->
+  <!-- Sticky Liquid-Glass Top Header (Icon-Only Brand Mark) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup" aria-label="Sahu Hardware & Co. Home">
-        <img src="assets/logo-icon.svg" alt="Sahu Hardware & Co. emblem" class="brand-mark" width="38" height="38">
-        <div class="brand-text">
-          <span class="brand-name" data-i18n="brand_name">SAHU HARDWARE &amp; CO.</span>
-          <span class="brand-sub" data-i18n="brand_sub">ESTD. 1935 · Paint Shop, Kadamkuan</span>
-        </div>
+        <img src="assets/logo-icon.svg" alt="Sahu Hardware & Co. icon" class="brand-mark" width="38" height="38">
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
@@ -215,9 +230,8 @@
 
         <div class="hero-visual">
           <div class="crest-card">
-            <img src="assets/logo-crest.webp" alt="SAHU HARDWARE & CO. crest" class="crest-img" width="280" height="280" fetchpriority="high">
+            <img src="assets/logo-icon.svg" alt="Sahu Hardware & Co. icon" class="crest-img" width="120" height="120" fetchpriority="high">
             <div class="crest-caption">
-              <strong class="crest-title-mobile" data-i18n="brand_name">SAHU HARDWARE &amp; CO.</strong>
               <span data-i18n="crest_caption">Opp. Bihar Hindi Sahitya Sammelan · 9:00 AM - 9:00 PM</span>
             </div>
           </div>
@@ -248,124 +262,145 @@
             <div class="award-thumb-wrap">
               <img src="assets/awards/asian-paints-dealer-2026-27.webp" alt="Asian Paints Authorised Dealer (2026-27)" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>Asian Paints Ltd.</span>
-              <span>Apr 2026 - Mar 2027</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>Asian Paints Ltd.</span>
+                <span>Apr 2026 - Mar 2027</span>
+              </div>
+              <h3>Asian Paints Authorised Dealer (2026-27)</h3>
+              <p class="award-desc">Active Certificate of Dealership with QR Mark of Authenticity issued to Sahu Hardware &amp; Co., Patna.</p>
+              <a href="https://www.asianpaints.com/dealer-info.html?q=~572112~2324bel82788&amp;utm_source=DR_CERT&amp;cid=QR_DC" target="_blank" rel="noopener noreferrer" class="award-verify-link">Verify on Asian Paints &rarr;</a>
             </div>
-            <h3>Asian Paints Authorised Dealer (2026-27)</h3>
-            <p class="award-desc">Active Certificate of Dealership with QR Mark of Authenticity issued to Sahu Hardware &amp; Co., Patna.</p>
-            <a href="https://www.asianpaints.com/dealer-info.html?q=~572112~2324bel82788&amp;utm_source=DR_CERT&amp;cid=QR_DC" target="_blank" rel="noopener noreferrer" class="award-verify-link">Verify on Asian Paints &rarr;</a>
           </article>
           <article class="award-card" data-award-id="jsw-dulux-dealer-2026-27">
             <div class="award-thumb-wrap">
               <img src="assets/awards/jsw-dulux-dealer-2026-27.webp" alt="JSW Dulux Authorised Dealer (2026-27)" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>JSW Dulux (East Region)</span>
-              <span>2026 - 2027</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>JSW Dulux (East Region)</span>
+                <span>2026 - 2027</span>
+              </div>
+              <h3>JSW Dulux Authorised Dealer (2026-27)</h3>
+              <p class="award-desc">Official Authorised Dealer plaque for JSW Dulux decorative paints in the East region.</p>
+              
             </div>
-            <h3>JSW Dulux Authorised Dealer (2026-27)</h3>
-            <p class="award-desc">Official Authorised Dealer plaque for JSW Dulux decorative paints in the East region.</p>
-            
           </article>
           <article class="award-card" data-award-id="berger-classic-gold-card-club-2025-26">
             <div class="award-thumb-wrap">
               <img src="assets/awards/berger-classic-gold-card-club-2025-26.webp" alt="Berger Classic Gold Card Club (2025-26)" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>Berger Paints India Ltd.</span>
-              <span>2025 - 2026</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>Berger Paints India Ltd.</span>
+                <span>2025 - 2026</span>
+              </div>
+              <h3>Berger Classic Gold Card Club (2025-26)</h3>
+              <p class="award-desc">MD-signed welcome frame honoring Sahu Hardware &amp; Co. in the Classic Gold Card Club and Dubai &amp; Abu Dhabi tour.</p>
+              
             </div>
-            <h3>Berger Classic Gold Card Club (2025-26)</h3>
-            <p class="award-desc">MD-signed welcome frame honoring Sahu Hardware &amp; Co. in the Classic Gold Card Club and Dubai &amp; Abu Dhabi tour.</p>
-            
           </article>
           <article class="award-card" data-award-id="berger-gold-card-2024-25">
             <div class="award-thumb-wrap">
               <img src="assets/awards/berger-gold-card-2024-25.webp" alt="Berger Classic Gold Card Trophy (2024-25)" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>Berger Paints India Ltd. (E2-BHR)</span>
-              <span>2024 - 2025</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>Berger Paints India Ltd. (E2-BHR)</span>
+                <span>2024 - 2025</span>
+              </div>
+              <h3>Berger Classic Gold Card Trophy (2024-25)</h3>
+              <p class="award-desc">Elite regional trade trophy recognizing Sahu Hardware &amp; Co., Patna in the Bihar (E2-BHR) territory.</p>
+              
             </div>
-            <h3>Berger Classic Gold Card Trophy (2024-25)</h3>
-            <p class="award-desc">Elite regional trade trophy recognizing Sahu Hardware &amp; Co., Patna in the Bihar (E2-BHR) territory.</p>
-            
           </article>
           <article class="award-card" data-award-id="birla-opus-dealer-2025-26">
             <div class="award-thumb-wrap">
               <img src="assets/awards/birla-opus-dealer-2025-26.webp" alt="Birla Opus Authorised Dealer (2025-26)" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>Grasim Industries (Aditya Birla)</span>
-              <span>2025 - 2026</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>Grasim Industries (Aditya Birla)</span>
+                <span>2025 - 2026</span>
+              </div>
+              <h3>Birla Opus Authorised Dealer (2025-26)</h3>
+              <p class="award-desc">Authorised Dealer certificate issued to Sahu Hardware &amp; Co. by Birla Paints Division.</p>
+              
             </div>
-            <h3>Birla Opus Authorised Dealer (2025-26)</h3>
-            <p class="award-desc">Authorised Dealer certificate issued to Sahu Hardware &amp; Co. by Birla Paints Division.</p>
-            
           </article>
           <article class="award-card" data-award-id="asian-paints-privilege-2022-23">
             <div class="award-thumb-wrap">
               <img src="assets/awards/asian-paints-privilege-2022-23.webp" alt="Asian Paints Classic Privilege Club (2022-23)" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>Asian Paints Ltd.</span>
-              <span>2022 - 2023</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>Asian Paints Ltd.</span>
+                <span>2022 - 2023</span>
+              </div>
+              <h3>Asian Paints Classic Privilege Club (2022-23)</h3>
+              <p class="award-desc">Third consecutive year of Classic Member qualification in Asian Paints' loyalty club.</p>
+              
             </div>
-            <h3>Asian Paints Classic Privilege Club (2022-23)</h3>
-            <p class="award-desc">Third consecutive year of Classic Member qualification in Asian Paints' loyalty club.</p>
-            
           </article>
           <article class="award-card" data-award-id="asian-paints-copper-plaque-2021-22">
             <div class="award-thumb-wrap">
               <img src="assets/awards/asian-paints-copper-plaque-2021-22.webp" alt="Asian Paints Copper Privilege Plaque (2021-22)" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>Asian Paints Ltd.</span>
-              <span>2021 - 2022</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>Asian Paints Ltd.</span>
+                <span>2021 - 2022</span>
+              </div>
+              <h3>Asian Paints Copper Privilege Plaque (2021-22)</h3>
+              <p class="award-desc">Copper membership plaque co-signed by Asian Paints national retail leadership.</p>
+              
             </div>
-            <h3>Asian Paints Copper Privilege Plaque (2021-22)</h3>
-            <p class="award-desc">Copper membership plaque co-signed by Asian Paints national retail leadership.</p>
-            
           </article>
           <article class="award-card" data-award-id="asian-paints-privilege-2021-22">
             <div class="award-thumb-wrap">
               <img src="assets/awards/asian-paints-privilege-2021-22.webp" alt="Asian Paints Privilege Club Trophy (2021-22)" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>Asian Paints Ltd.</span>
-              <span>2021 - 2022</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>Asian Paints Ltd.</span>
+                <span>2021 - 2022</span>
+              </div>
+              <h3>Asian Paints Privilege Club Trophy (2021-22)</h3>
+              <p class="award-desc">Second consecutive year Classic Member column trophy awarded to Sahu Hardware &amp; Co.</p>
+              
             </div>
-            <h3>Asian Paints Privilege Club Trophy (2021-22)</h3>
-            <p class="award-desc">Second consecutive year Classic Member column trophy awarded to Sahu Hardware &amp; Co.</p>
-            
           </article>
           <article class="award-card" data-award-id="asian-paints-privilege-2020-21">
             <div class="award-thumb-wrap">
               <img src="assets/awards/asian-paints-privilege-2020-21.webp" alt="Asian Paints Privilege Club Trophy (2020-21)" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>Asian Paints Ltd.</span>
-              <span>2020 - 2021</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>Asian Paints Ltd.</span>
+                <span>2020 - 2021</span>
+              </div>
+              <h3>Asian Paints Privilege Club Trophy (2020-21)</h3>
+              <p class="award-desc">Classic Member recognition earned during the challenging 2020-21 retail cycle.</p>
+              
             </div>
-            <h3>Asian Paints Privilege Club Trophy (2020-21)</h3>
-            <p class="award-desc">Classic Member recognition earned during the challenging 2020-21 retail cycle.</p>
-            
           </article>
           <article class="award-card" data-award-id="bihar-positive-achiever-2017">
             <div class="award-thumb-wrap">
               <img src="assets/awards/bihar-positive-achiever-2017.webp" alt="Esteemed Achiever, Navodbhav 2017" class="award-thumb" width="160" height="96" loading="lazy">
             </div>
-            <div class="award-meta">
-              <span>Bihar Positive (SK Memorial Hall, Patna)</span>
-              <span>Dec 2017</span>
+            <div class="award-body">
+              <div class="award-meta">
+                <span>Bihar Positive (SK Memorial Hall, Patna)</span>
+                <span>Dec 2017</span>
+              </div>
+              <h3>Esteemed Achiever, Navodbhav 2017</h3>
+              <p class="award-desc">Regional civic and business recognition presented at SK Memorial Hall, Patna.</p>
+              
             </div>
-            <h3>Esteemed Achiever, Navodbhav 2017</h3>
-            <p class="award-desc">Regional civic and business recognition presented at SK Memorial Hall, Patna.</p>
-            
           </article>
         <!-- GENERATED:AWARDS:END -->
         </div>
+        <div class="awards-dots" id="awards-dots" aria-label="Award slide indicators"></div>
       </div>
     </section>
 
@@ -385,112 +420,112 @@
         <div class="brands-visual-grid" id="brands-visual-grid">
         <!-- GENERATED:BRANDS:START -->
           <button type="button" class="brand-visual-card is-verified" data-brand-name="Asian Paints" data-filter-brand="Asian Paints">
-            <span class="brand-monogram" style="background:#B8293D" aria-hidden="true">ap</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 26c0-6.5 4.8-11 10.5-11 4.2 0 7.5 2.4 7.5 6.4 0 3.7-2.8 6.6-6.6 6.6-3.2 0-5.4-2-5.4-4.7 0-2.5 2-4.3 4.5-4.3 2 0 3.5 1.3 3.5 3.1" fill="none" stroke="#B8293D" stroke-width="3.6" stroke-linecap="round"/><circle cx="20.5" cy="10.5" r="2.6" fill="#F59E0B"/></svg></span>
             <span class="brand-visual-info">
               <strong>Asian Paints</strong>
               <span>Authorised Dealer 2026-27</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card is-verified" data-brand-name="Berger Paints" data-filter-brand="Berger Paints">
-            <span class="brand-monogram" style="background:#155799" aria-hidden="true">BP</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 25c5-9 13-14 25-13-4 4-8 7-13 9 5-1 10 0 14 2-7 3-16 4-26 2z" fill="#155799"/><path d="M9 28c6 1 13 0 21-2" stroke="#E85D04" stroke-width="2.8" stroke-linecap="round"/></svg></span>
             <span class="brand-visual-info">
               <strong>Berger Paints</strong>
               <span>Classic Gold Card Club</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card is-verified" data-brand-name="JSW Dulux" data-filter-brand="Dulux">
-            <span class="brand-monogram" style="background:#003B73" aria-hidden="true">JD</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 16c6-6 15-7 25-3-7 0-14 3-19 8 6-2 13-2 20 1-8 3-18 4-26-6z" fill="#003B73"/><path d="M8 14c7-5 15-5 24-1" fill="none" stroke="#D32F2F" stroke-width="2.6" stroke-linecap="round"/></svg></span>
             <span class="brand-visual-info">
               <strong>JSW Dulux</strong>
               <span>Authorised Dealer 2026-27</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card is-verified" data-brand-name="Birla Opus" data-filter-brand="Birla Opus">
-            <span class="brand-monogram" style="background:#6A1B9A" aria-hidden="true">BO</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="14" r="5.5" fill="#16A34A"/><circle cx="26" cy="14" r="5.5" fill="#EAB308"/><circle cx="14" cy="26" r="5.5" fill="#7C3AED"/><circle cx="26" cy="26" r="5.5" fill="#EA580C"/></svg></span>
             <span class="brand-visual-info">
               <strong>Birla Opus</strong>
               <span>Dealer Certificate 2025-26</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="Kansai Nerolac" data-filter-brand="Kansai Nerolac">
-            <span class="brand-monogram" style="background:#C62828" aria-hidden="true">KN</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="5" fill="#C62828"/><path d="M12 24c4-6 11-9 16-8-4 2-7 5-9 8" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/></svg></span>
             <span class="brand-visual-info">
               <strong>Kansai Nerolac</strong>
               <span>Wall &amp; Enamel Paints</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="Dr. Fixit" data-filter-brand="Dr. Fixit">
-            <span class="brand-monogram" style="background:#E65100" aria-hidden="true">DF</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c5 6.8 9 11.4 9 16.2a9 9 0 1 1-18 0C11 17.4 15 12.8 20 6z" fill="#E65100"/><path d="M16 23a4 4 0 0 0 4 4" fill="none" stroke="#FFF3E0" stroke-width="2.4" stroke-linecap="round"/></svg></span>
             <span class="brand-visual-info">
               <strong>Dr. Fixit</strong>
               <span>Waterproofing Range</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="Birla White" data-filter-brand="Birla White">
-            <span class="brand-monogram" style="background:#1B4332" aria-hidden="true">BW</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#1B4332"/><path d="M20 10l2.4 7.2 7.6.1-6.1 4.5 2.3 7.2L20 24.6 13.8 29l2.3-7.2-6.1-4.5 7.6-.1z" fill="#FDE68A"/></svg></span>
             <span class="brand-visual-info">
               <strong>Birla White</strong>
               <span>WallCare Putty &amp; Cement</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="JK Cement Putty" data-filter-brand="JK Cement">
-            <span class="brand-monogram" style="background:#283593" aria-hidden="true">JK</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,6 33,14 33,28 20,34 7,28 7,14" fill="#283593"/><path d="M13 21h14M20 13v14" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/></svg></span>
             <span class="brand-visual-info">
               <strong>JK Cement Putty</strong>
               <span>WallMaxX &amp; ShieldMaxX</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="British Paints" data-filter-brand="British Paints">
-            <span class="brand-monogram" style="background:#37474F" aria-hidden="true">BR</span>
+            
             <span class="brand-visual-info">
               <strong>British Paints</strong>
               <span>Emulsions &amp; Enamels</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="Indigo Paints" data-filter-brand="Indigo Paints">
-            <span class="brand-monogram" style="background:#4A148C" aria-hidden="true">IN</span>
+            
             <span class="brand-visual-info">
               <strong>Indigo Paints</strong>
               <span>Distemper &amp; PU Enamel</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="Fevicol &amp; Araldite" data-filter-brand="Fevicol &amp; Araldite">
-            <span class="brand-monogram" style="background:#0277BD" aria-hidden="true">FA</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28c0-6 4-11 9-15 4 4 7 9 7 15a8 8 0 0 1-16 0z" fill="#0277BD"/><circle cx="20" cy="25" r="3" fill="#FFFFFF"/></svg></span>
             <span class="brand-visual-info">
               <strong>Fevicol &amp; Araldite</strong>
               <span>Adhesives &amp; Sealants</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="Sika" data-filter-brand="Dr. Fixit">
-            <span class="brand-monogram" style="background:#B71C1C" aria-hidden="true">SK</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,7 34,31 6,31" fill="#FACC15" stroke="#B71C1C" stroke-width="2.5"/></svg></span>
             <span class="brand-visual-info">
               <strong>Sika</strong>
               <span>Waterproofing Chemicals</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="Sirca &amp; ICA" data-filter-brand="Wood &amp; Metal Finishes">
-            <span class="brand-monogram" style="background:#5D4037" aria-hidden="true">SI</span>
+            
             <span class="brand-visual-info">
               <strong>Sirca &amp; ICA</strong>
               <span>Italian Wood Finishes</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="MRF Vapocure &amp; Duco" data-filter-brand="Wood &amp; Metal Finishes">
-            <span class="brand-monogram" style="background:#263238" aria-hidden="true">MD</span>
+            
             <span class="brand-visual-info">
               <strong>MRF Vapocure &amp; Duco</strong>
               <span>PU &amp; Automotive Finishes</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="CUMI &amp; 3M" data-filter-brand="Tools &amp; Abrasives">
-            <span class="brand-monogram" style="background:#AD1457" aria-hidden="true">C3</span>
+            <span class="brand-mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="10" width="26" height="20" rx="4" fill="#AD1457"/><circle cx="15" cy="20" r="4" fill="#FFFFFF"/><circle cx="25" cy="20" r="4" fill="#FDE047"/></svg></span>
             <span class="brand-visual-info">
               <strong>CUMI &amp; 3M</strong>
               <span>Abrasives &amp; Sanding</span>
             </span>
           </button>
           <button type="button" class="brand-visual-card" data-brand-name="Rajdoot, Abro &amp; Cosmos" data-filter-brand="Sprays &amp; Thinners">
-            <span class="brand-monogram" style="background:#00695C" aria-hidden="true">RA</span>
+            
             <span class="brand-visual-info">
               <strong>Rajdoot, Abro &amp; Cosmos</strong>
               <span>Brushes &amp; Spray Paints</span>
