@@ -811,18 +811,14 @@ body.show-sticky-chrome .header-scroll-brand,
 
 .brand-visual-info strong {
   font-size: 0.86rem;
+  line-height: 1.25;
   color: var(--navy-900);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .brand-visual-info span {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
+  line-height: 1.3;
   color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .brand-visual-card.is-verified .brand-visual-info span {
