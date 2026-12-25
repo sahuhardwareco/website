@@ -117,8 +117,8 @@ html.no-paint-wipe .paint-reveal {
   position: fixed;
   top: 0;
   bottom: 0;
-  left: -10vw;
-  width: 120vw;
+  left: -30vw;
+  width: 145vw;
   height: 100%;
   pointer-events: none;
   will-change: transform;
@@ -150,7 +150,7 @@ html.no-paint-wipe .paint-reveal {
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(130vw, 0, 0);
+    transform: translate3d(140vw, 0, 0);
   }
 }
 
