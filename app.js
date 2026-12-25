@@ -661,6 +661,20 @@
     });
   }
 
+  const awardsSection = document.getElementById("awards");
+  if (awardsSection) {
+    const updateStickyChrome = () => {
+      const rect = awardsSection.getBoundingClientRect();
+      const enteredAwards = rect.top <= 120;
+      document.body.classList.toggle("show-sticky-chrome", enteredAwards);
+    };
+    window.addEventListener("scroll", updateStickyChrome, { passive: true });
+    window.addEventListener("resize", updateStickyChrome, { passive: true });
+    updateStickyChrome();
+  } else {
+    document.body.classList.add("show-sticky-chrome");
+  }
+
   if ("IntersectionObserver" in window && deptGrid) {
     const heroEl = document.getElementById("top");
     const prodEl = document.getElementById("products");
