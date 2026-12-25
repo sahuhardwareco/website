@@ -57,8 +57,11 @@
       bulk_desc:
         "Need interior or exterior paint, wood polish, primer, putty, or waterproofing? Write your list below and send it directly to SAHU HARDWARE & CO. on WhatsApp.",
       bulk_pt1: "Single-room touch-up tins and full-home painting lists welcome",
-      bulk_pt2: "Confirm shade availability, pack sizes, and tinting options directly",
+      bulk_pt2: "Custom shade mixing from shade booklets or colour codes across all listed brands on our Nerolac, Dulux, Birla Opus & in-house mixing machines",
       bulk_pt3: "Current prices and stock confirmed by phone or WhatsApp",
+      shop_kicker: "Inside Our Kadamkuan Store",
+      shop_title: "Shop Photos, Tinting Machines & Stock",
+      shop_sub: "A quick look inside our aisles, tinting dispensers (Nerolac, Dulux, Birla Opus, Berger & in-house mixers), and shade counters.",
       form_name: "Your Name *",
       form_name_ph: "e.g. Rajesh Kumar",
       form_phone: "Phone / WhatsApp Number *",
@@ -157,8 +160,11 @@
       bulk_desc:
         "इंटीरियर या एक्सटीरियर पेंट, वुड पॉलिश, प्राइमर, पुट्टी या वॉटरप्रूफिंग चाहिए? नीचे लिखें और सीधे WhatsApp पर भेजें।",
       bulk_pt1: "एक कमरे का पेंट हो या पूरे घर की लिस्ट, दोनों की पूछताछ करें",
-      bulk_pt2: "शेड, पैक साइज और टिंटिंग की उपलब्धता सीधे कन्फर्म करें",
+      bulk_pt2: "शेड बुकलेट या तय कलर कोड से सभी ब्रांड्स के कोई भी शेड हमारी नेरोलैक, ड्यूलक्स, बिरला ओपस और इन-हाउस मिक्सिंग मशीनों पर तैयार कराएँ",
       bulk_pt3: "ताज़ा रेट और स्टॉक फ़ोन या WhatsApp पर बताया जाएगा",
+      shop_kicker: "हमारी कदमकुआँ दुकान की झलक",
+      shop_title: "दुकान की तस्वीरें, मिक्सिंग मशीनें और स्टॉक",
+      shop_sub: "हमारी पेंट गैलरी, टिंटिंग मशीनों (नेरोलैक, ड्यूलक्स, बिरला ओपस, बर्जर व इन-हाउस मिक्सर) और शेड काउंटर की झलक।",
       form_name: "आपका नाम *",
       form_name_ph: "जैसे: राजेश कुमार",
       form_phone: "फ़ोन / WhatsApp नंबर *",
@@ -502,6 +508,59 @@
     );
 
     startAuto();
+  }
+
+  // Fast 2.2s auto-playing carousel for shop photos (faster pacing than awards)
+  const shopTrack = document.getElementById("shop-track");
+  const shopPrev = document.getElementById("shop-prev");
+  const shopNext = document.getElementById("shop-next");
+  if (shopTrack) {
+    let shopTimer = null;
+    let shopResume = null;
+    const stepSize = 225;
+
+    function nextShopSlide() {
+      const maxScroll = shopTrack.scrollWidth - shopTrack.clientWidth;
+      if (maxScroll <= 0) return;
+      if (shopTrack.scrollLeft >= maxScroll - 8) {
+        shopTrack.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        shopTrack.scrollBy({ left: stepSize, behavior: "smooth" });
+      }
+    }
+
+    function startShopAuto() {
+      if (shopTimer) clearInterval(shopTimer);
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      shopTimer = setInterval(nextShopSlide, 2200);
+    }
+
+    function pauseShopAuto() {
+      if (shopTimer) {
+        clearInterval(shopTimer);
+        shopTimer = null;
+      }
+      if (shopResume) clearTimeout(shopResume);
+      shopResume = setTimeout(startShopAuto, 2600);
+    }
+
+    if (shopPrev) {
+      shopPrev.addEventListener("click", () => {
+        shopTrack.scrollBy({ left: -stepSize, behavior: "smooth" });
+        pauseShopAuto();
+      });
+    }
+    if (shopNext) {
+      shopNext.addEventListener("click", () => {
+        nextShopSlide();
+        pauseShopAuto();
+      });
+    }
+    ["touchstart", "pointerdown", "wheel"].forEach((evt) => {
+      shopTrack.addEventListener(evt, pauseShopAuto, { passive: true });
+    });
+
+    startShopAuto();
   }
 
   function setFilter(filterKey) {

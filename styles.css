@@ -113,30 +113,44 @@ html.no-paint-wipe .paint-reveal {
   display: none;
 }
 
-.paint-reveal-svg {
+.paint-band {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: -10vw;
+  width: 120vw;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.paint-band svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-.paint-layer {
-  will-change: transform;
-}
+/* Staggered peel-away from top layer (teal) down to base layer (ivory) so all 6 distinct shades appear on PC & mobile */
+.layer-teal       svg { fill: var(--paint-teal); }
+.layer-terracotta svg { fill: var(--paint-terracotta); }
+.layer-mustard    svg { fill: var(--paint-mustard); }
+.layer-sage       svg { fill: var(--paint-sage); }
+.layer-blue       svg { fill: var(--paint-blue); }
+.layer-ivory      svg { fill: var(--paint-ivory); }
 
-/* Staggered peel-away from top layer (teal) down to base layer (ivory) so all 6 distinct shades appear */
-.layer-teal       { fill: var(--paint-teal);       animation: paintSweep calc(var(--paint-wipe-duration) * 0.50) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.00) forwards; }
-.layer-terracotta { fill: var(--paint-terracotta); animation: paintSweep calc(var(--paint-wipe-duration) * 0.52) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.09) forwards; }
-.layer-mustard    { fill: var(--paint-mustard);    animation: paintSweep calc(var(--paint-wipe-duration) * 0.54) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.18) forwards; }
-.layer-sage       { fill: var(--paint-sage);       animation: paintSweep calc(var(--paint-wipe-duration) * 0.56) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.27) forwards; }
-.layer-blue       { fill: var(--paint-blue);       animation: paintSweep calc(var(--paint-wipe-duration) * 0.56) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.36) forwards; }
-.layer-ivory      { fill: var(--paint-ivory);      animation: paintSweep calc(var(--paint-wipe-duration) * 0.55) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.45) forwards; }
+.layer-teal       { animation: paintSweep calc(var(--paint-wipe-duration) * 0.50) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.00) forwards; }
+.layer-terracotta { animation: paintSweep calc(var(--paint-wipe-duration) * 0.52) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.09) forwards; }
+.layer-mustard    { animation: paintSweep calc(var(--paint-wipe-duration) * 0.54) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.18) forwards; }
+.layer-sage       { animation: paintSweep calc(var(--paint-wipe-duration) * 0.56) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.27) forwards; }
+.layer-blue       { animation: paintSweep calc(var(--paint-wipe-duration) * 0.56) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.36) forwards; }
+.layer-ivory      { animation: paintSweep calc(var(--paint-wipe-duration) * 0.55) cubic-bezier(0.32, 0.04, 0.24, 1) calc(var(--paint-wipe-duration) * 0.45) forwards; }
 
 @keyframes paintSweep {
   0% {
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(135%, 0, 0);
+    transform: translate3d(130vw, 0, 0);
   }
 }
 
@@ -864,6 +878,77 @@ html.no-paint-wipe .paint-reveal {
 .subtle-dir-link {
   font-size: 0.78rem;
   color: rgba(240, 244, 248, 0.58);
+}
+
+/* ---------- Shop Photos Compact Fast Carousel ---------- */
+.shop-gallery-section {
+  padding: 28px 0 34px;
+  background: var(--bg-page);
+}
+
+.shop-track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.shop-track::-webkit-scrollbar {
+  display: none;
+}
+
+.shop-photo-card {
+  flex: 0 0 215px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.shop-photo-img {
+  width: 100%;
+  height: 136px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.shop-photo-card h3 {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.3;
+  color: var(--navy-900);
+}
+
+.shop-photo-card p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.social-link-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.social-icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
 }
 
 /* ---------- Sections ---------- */

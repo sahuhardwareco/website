@@ -16,6 +16,7 @@
     justdialUrl: "https://www.justdial.com/Patna/SAHU-Hardware-CO-Opposite-Bihar-Hindi-Sahitya-Sammelan-Kadamkuan/0612P612STD448_BZDET",
     housegyanUrl: "https://www.housegyan.com/store/paint-coating/patna/sahu-hardware-and-co/26790",
     linkedinUrl: "https://www.linkedin.com/company/sahu-hardware-co/",
+    facebookUrl: "https://www.facebook.com/profile.php?id=61597962903167&locale=en_US",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sahu+Hardware+%26+Co.+Opposite+Bihar+Hindi+Sahitya+Sammelan+Kadamkuan+Patna+Bihar+800003"
   };
 
@@ -300,15 +301,15 @@
       badge_hi: "शेड मिक्सिंग",
       name_en: "Paint Tinting & Colour Mixing",
       name_hi: "पेंट टिंटिंग और कलर मिक्सिंग",
-      desc_en: "In-shop tinting dispensers from Asian Paints, Berger ColorBank, Birla Opus, and Kansai Nerolac with gyro paint shaker.",
-      desc_hi: "बर्जर कलरबैंक, बिरला ओपस, नेरोलैक टिंटिंग मशीन और जायरो मिक्सर (उपलब्धता दुकान से पूछें)।",
+      desc_en: "Multiple colour-mixing machines (Nerolac Colour Scapes, Dulux Acotone, Birla Opus, Berger ColorBank & in-house gyro mixers) to make any shade from a shade booklet or predetermined colour code for all listed brands.",
+      desc_hi: "नेरोलैक, ड्यूलक्स, बिरला ओपस, बर्जर कलरबैंक और इन-हाउस मिक्सर मशीनों से शेड बुकलेट या कलर कोड के अनुसार सभी प्रमुख ब्रांड्स के कोई भी शेड तैयार किए जाते हैं।",
       seoTitle: "Computerized Paint Tinting & Shade Mixing in Patna | Sahu Hardware & Co.",
-      seoDescription: "Enquire about paint shade mixing on Berger ColorBank, Birla Opus, and Kansai Nerolac tinting dispensers at Sahu Hardware & Co., Kadamkuan, Patna.",
-      intro_en: "Our shop houses tinting dispensers and a mechanical gyro paint shaker. Please confirm with the store which paint bases and shade cards are currently available for tinting.",
-      applications_en: ["Checking shade availability across shelf labels and shade cards", "Enquiring about tinting for interior/exterior emulsions", "Confirming base availability before visiting"],
-      items_en: ["Berger ColorBank Tinting Machine", "Birla Opus Tinting Dispenser", "Kansai Nerolac Tinting Dispenser", "Mechanical Gyro Paint Shaker"],
-      items_hi: ["बर्जर कलरबैंक टिंटिंग मशीन", "बिरला ओपस टिंटिंग डिस्पेंसर", "कंसाई नेरोलैक टिंटिंग डिस्पेंसर", "मैकेनिकल जायरो पेंट शेकर"],
-      brands: ["Berger ColorBank", "Birla Opus", "Nerolac"],
+      seoDescription: "Custom shade mixing from shade booklets and colour codes using Nerolac, Dulux, Birla Opus, Berger ColorBank, and gyro mixers at Sahu Hardware & Co., Patna.",
+      intro_en: "Sahu Hardware & Co. operates multiple colour-mixing and tinting machines, including Nerolac Colour Scapes, Dulux Acotone, Birla Opus, Berger ColorBank, and in-house gyro mixers. Bring any shade from a shade booklet or a predetermined colour code to get custom shades mixed across our listed paint brands.",
+      applications_en: ["Custom shade mixing from brand shade booklets", "Matching predetermined colour codes accurately", "Mixing interior & exterior emulsions for all listed brands", "Gyro-shaken uniform paint consistency before handover"],
+      items_en: ["Nerolac Colour Scapes Dispenser", "Dulux Acotone Tinting Machine", "Birla Opus Tinting Dispenser", "Berger ColorBank & Gyro Mixers"],
+      items_hi: ["नेरोलैक कलर स्केप्स मशीन", "ड्यूलक्स एकोटोन टिंटिंग मशीन", "बिरला ओपस टिंटिंग डिस्पेंसर", "बर्जर कलरबैंक और जायरो मिक्सर"],
+      brands: ["Nerolac", "Dulux", "Birla Opus", "Berger", "Asian Paints"],
       keywords: "tinting machine colorbank shade mixing gyro shaker color colour matching टिंटिंग मशीन शेड कलर"
     }
   ];
@@ -606,13 +607,54 @@
     }
   ];
 
+  const SAHU_SHOP_PHOTOS = [
+    { file: "assets/shop/IMG_3530.webp", title: "Storefront Exterior — Sahu Hardware & Co.", desc: "Main Road, Kadamkuan storefront with Berger and Asian Paints / Nerolac signage and stacked paint buckets." },
+    { file: "assets/shop/IMG_3559.webp", title: "Exterior Paint Bucket Display", desc: "Outdoor display of Dr. Fixit, Berger, Dulux, Birla Opus, Asian Paints, and Indigo buckets at the entrance." },
+    { file: "assets/shop/IMG_3510.webp", title: "Multi-Brand Tinting & Mixing Zone", desc: "Tinting and mixing corner with Berger ColorBank, Nerolac Colour Scapes, gyro shaker, and multi-tier shelves." },
+    { file: "assets/shop/IMG_3504.webp", title: "Nerolac Colour Scapes Dispenser", desc: "Red Nerolac Colour Scapes tinting machine surrounded by Nerolac Synthetic Enamel, Birla Opus, and Berger tins." },
+    { file: "assets/shop/IMG_3505.webp", title: "In-House Paint Mixer & Billing Desk", desc: "Red paint mixer/shaker beside the billing and inventory computer desk." },
+    { file: "assets/shop/IMG_3506.webp", title: "Gyro Shaker & Berger ColorBank", desc: "Mechanical gyro paint shaker next to the Berger Lewis ColorBank tinting unit and paint shelves." },
+    { file: "assets/shop/IMG_3509.webp", title: "Dulux Acotone Tinting Dispenser", desc: "Blue Dulux Acotone high-concentrate tinting dispenser beside Dulux, Berger, Nerolac, and Asian Paints racks." },
+    { file: "assets/shop/IMG_3511.webp", title: "Birla Opus Unit & Weighing Scale", desc: "Birla Opus station with weighing scale, log card, and stacked Asian Paints, Berger, and Dulux buckets." },
+    { file: "assets/shop/IMG_3539.webp", title: "Shade Card Selection at the Counter", desc: "Customers and staff reviewing open paint shade booklets and swatch cards at the counter." },
+    { file: "assets/shop/IMG_3544.webp", title: "Front Counter & Shade Consultation", desc: "Customers checking colour swatch cards and Asian Paints SmartCare products at the counter." },
+    { file: "assets/shop/IMG_3513.webp", title: "Main Paint Aisle & Supplies", desc: "Tall racks of Dulux Velvet Touch, Berger Walmasta Glow, Asian Paints ACE, British Paints, and Birla Opus." },
+    { file: "assets/shop/IMG_3516.webp", title: "Interior & Exterior Paint Bays", desc: "Shelving stocked with Dulux, Asian Paints, Berger, British Paints, and Birla Opus buckets with shade labels." },
+    { file: "assets/shop/IMG_3517.webp", title: "Center Paint Aisle Close-Up", desc: "Center shelving bays with emulsions, gloss enamels, brush packets, and hanging stencils." },
+    { file: "assets/shop/IMG_3518.webp", title: "Berger Paint Wall", desc: "Berger Walmasta, Easy Clean, WeatherCoat Glow, Anti Dust, Bison, Silk, and Luxol PU Enamel stock." },
+    { file: "assets/shop/IMG_3519.webp", title: "Upper Berger Bucket Tiers", desc: "Upper racks of Berger Easy Clean Fresh, WeatherCoat Long Life 10, Flexo, and Silk Glamour." },
+    { file: "assets/shop/IMG_3520.webp", title: "Enamel Aisle — Apcolite & Nerolac", desc: "Narrow enamel aisle lined with Asian Paints Apcolite and Nerolac Synthetic Enamel tins." },
+    { file: "assets/shop/IMG_3521.webp", title: "Enamel Rack — Calista & Apcolite", desc: "Birla Opus Calista Sparkle Gloss Enamel, Nerolac Tractor Orange, Apcolite, and Berger Luxol tins." },
+    { file: "assets/shop/IMG_3522.webp", title: "Apcolite & MarineKoat Bay", desc: "Asian Paints Apcolite Premium Enamel, MarineKoat plywood primer, masking tape, and spray cans." },
+    { file: "assets/shop/IMG_3527.webp", title: "Asian Paints Aisle", desc: "Apcolite Premium Enamel, Apex Ultima, Aspira, Sparc, Dulux Supergloss, and Trugrip masking tape." },
+    { file: "assets/shop/IMG_3541.webp", title: "Wood Finishes, Indigo & Fevicol Aisle", desc: "Indigo PU Enamel, Berger Woodkeeper, Duco PU, Balko Clear Lacquer, and Fevicol HeatX." },
+    { file: "assets/shop/IMG_3514.webp", title: "Upper Loft — Waterproofing & Adhesives", desc: "Loft shelves with Dr. Fixit 302 Super Latex, LW+, 301, and Fevicol Marine tubs." },
+    { file: "assets/shop/IMG_3515.webp", title: "Partitioned Loft Stock", desc: "Cubby storage holding Dr. Fixit LW+ canisters, Fevicol Marine, and putty/adhesive packs." },
+    { file: "assets/shop/IMG_3560.webp", title: "Wall Putty & White Cement Stacks", desc: "JK Cement WallMaxX, Birla White WallCare Putty, and decorative white cement bags." },
+    { file: "assets/shop/IMG_3558.webp", title: "Birla Shine White Cement (50 Kg)", desc: "Birla Shine Decorative White Cement sacks alongside waterproof putty and Berger buckets." },
+    { file: "assets/shop/IMG_3542.webp", title: "Shankar Gypsum Plaster Bags", desc: "900 g bags of Shankar Brand Gypsum Plaster stacked on the shop floor." },
+    { file: "assets/shop/IMG_3526.webp", title: "Paint Brush Rack & Cartons", desc: "Packaged Rajdoot paintbrushes and flat brush boxes stacked beside Nerolac cartons." },
+    { file: "assets/shop/IMG_3540.webp", title: "Putty Blades, Rollers & 3M Sheets", desc: "Thinner bottles, metal putty blades, paint rollers, and 3M sanding sheets." },
+    { file: "assets/shop/IMG_3512.webp", title: "Wall Stencils & Art Samples", desc: "Wall Fashion decorative stencil hanging in front of framed wall-art samples and paint shelves." },
+    { file: "assets/shop/IMG_3524.webp", title: "Decorative Feather & Emblem Stencils", desc: "Designe decorative stencils hanging over Dulux, Birla Opus, and Berger shelves." },
+    { file: "assets/shop/IMG_3528.webp", title: "Spray Paints, Araldite & UPI Stands", desc: "Canva, Sampro, 4S, and Cosmos spray cans, Araldite boxes, and counter QR stands." },
+    { file: "assets/shop/IMG_3532.webp", title: "Glass Counter — Sprays & Sealants", desc: "Glass display cabinet with aerosol spray paints, Feviseal sealants, and Fevicol Marine tubs." },
+    { file: "assets/shop/IMG_3561.webp", title: "Glass Cabinet — Indigo, Feviseal & Opus", desc: "Indigo tins, Feviseal silicone tubes, Apcolite tins, and Birla Opus One buckets." },
+    { file: "assets/shop/IMG_3533.webp", title: "Rear Counter Wall & Fire Extinguisher", desc: "Glass-fronted tint/enamel cabinets, Fevicol silicone tubes, and shop fire extinguisher." },
+    { file: "assets/shop/IMG_3543.webp", title: "Birla Opus Assurance Display", desc: "Backlit Birla Opus Assurance board featuring Sahu Hardware & Co. contact 8340652336." },
+    { file: "assets/shop/IMG_3525.webp", title: "Berger Wall Toward Front Counter", desc: "Full view along the Berger paint wall leading to the main storefront counter." },
+    { file: "assets/shop/IMG_3523.webp", title: "Overhead Shrine, CCTV & Loft Stock", desc: "Shop overhead shrine, CCTV dome camera, and upper loft shelves of Duco PU and emulsions." },
+    { file: "assets/shop/IMG_3531.webp", title: "Festive Counter Moment", desc: "Festive counter group inside Sahu Hardware & Co. beside Birla Opus and Dulux Velvet Touch displays." }
+  ];
+
   root.SAHU_CONFIG = SAHU_CONFIG;
   root.SAHU_AWARDS = SAHU_AWARDS;
   root.SAHU_BRANDS = SAHU_BRANDS;
   root.SAHU_DEPARTMENTS = SAHU_DEPARTMENTS;
   root.SAHU_PRODUCTS = SAHU_PRODUCTS;
+  root.SAHU_SHOP_PHOTOS = SAHU_SHOP_PHOTOS;
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { SAHU_CONFIG, SAHU_AWARDS, SAHU_BRANDS, SAHU_DEPARTMENTS, SAHU_PRODUCTS };
+    module.exports = { SAHU_CONFIG, SAHU_AWARDS, SAHU_BRANDS, SAHU_DEPARTMENTS, SAHU_PRODUCTS, SAHU_SHOP_PHOTOS };
   }
 })(typeof window !== "undefined" ? window : globalThis);

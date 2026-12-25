@@ -3,7 +3,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { SAHU_CONFIG, SAHU_AWARDS, SAHU_BRANDS, SAHU_DEPARTMENTS, SAHU_PRODUCTS } = require("../data/catalogue.js");
+const { SAHU_CONFIG, SAHU_AWARDS, SAHU_BRANDS, SAHU_DEPARTMENTS, SAHU_PRODUCTS, SAHU_SHOP_PHOTOS } = require("../data/catalogue.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = SAHU_CONFIG.siteUrl;
@@ -109,6 +109,14 @@ function renderBrandCard(b) {
               <span>${esc(b.tag_en)}</span>
             </span>
           </button>`;
+}
+
+function renderShopPhotoCard(ph) {
+  return `          <article class="shop-photo-card">
+            <img src="${esc(ph.file)}" alt="${esc(ph.title)}" class="shop-photo-img" width="215" height="136" loading="lazy">
+            <h3>${esc(ph.title)}</h3>
+            <p>${esc(ph.desc)}</p>
+          </article>`;
 }
 
 function renderDeptCard(d, prefix) {
@@ -245,7 +253,18 @@ ${bodyHtml}
         <ul>
           <li><a href="tel:+918340652336">+91 8340652336</a></li>
           <li>GSTIN: 10AIMPK4019M1ZB</li>
-          <li><a href="${SAHU_CONFIG.linkedinUrl}" target="_blank" rel="noopener noreferrer">LinkedIn: Sahu Hardware &amp; Co.</a></li>
+          <li>
+            <a href="${SAHU_CONFIG.facebookUrl}" target="_blank" rel="noopener noreferrer" class="social-link-row">
+              <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <span>Facebook: Sahu Hardware &amp; Co.</span>
+            </a>
+          </li>
+          <li>
+            <a href="${SAHU_CONFIG.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="social-link-row">
+              <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>LinkedIn: Sahu Hardware &amp; Co.</span>
+            </a>
+          </li>
           <li><a href="${SAHU_CONFIG.justdialUrl}" target="_blank" rel="noopener noreferrer">Justdial Store Profile</a></li>
           <li><a href="${SAHU_CONFIG.housegyanUrl}" target="_blank" rel="noopener noreferrer" class="subtle-dir-link">Listed on HouseGyan</a></li>
         </ul>
@@ -504,11 +523,13 @@ function main() {
   const brandsBlock = `<!-- GENERATED:BRANDS:START -->\n${SAHU_BRANDS.map(renderBrandCard).join("\n")}\n        <!-- GENERATED:BRANDS:END -->`;
   const deptsBlock = `<!-- GENERATED:DEPARTMENTS:START -->\n${SAHU_DEPARTMENTS.map((d) => renderDeptCard(d, "")).join("\n")}\n        <!-- GENERATED:DEPARTMENTS:END -->`;
   const prodsBlock = `<!-- GENERATED:PRODUCTS:START -->\n${SAHU_PRODUCTS.map((p) => renderProductCard(p, deptById, "")).join("\n")}\n        <!-- GENERATED:PRODUCTS:END -->`;
+  const shopBlock = `<!-- GENERATED:SHOP_PHOTOS:START -->\n${SAHU_SHOP_PHOTOS.map(renderShopPhotoCard).join("\n")}\n        <!-- GENERATED:SHOP_PHOTOS:END -->`;
 
   indexHtml = indexHtml.replace(/<!-- GENERATED:AWARDS:START -->[\s\S]*?<!-- GENERATED:AWARDS:END -->/, awardsBlock);
   indexHtml = indexHtml.replace(/<!-- GENERATED:BRANDS:START -->[\s\S]*?<!-- GENERATED:BRANDS:END -->/, brandsBlock);
   indexHtml = indexHtml.replace(/<!-- GENERATED:DEPARTMENTS:START -->[\s\S]*?<!-- GENERATED:DEPARTMENTS:END -->/, deptsBlock);
   indexHtml = indexHtml.replace(/<!-- GENERATED:PRODUCTS:START -->[\s\S]*?<!-- GENERATED:PRODUCTS:END -->/, prodsBlock);
+  indexHtml = indexHtml.replace(/<!-- GENERATED:SHOP_PHOTOS:START -->[\s\S]*?<!-- GENERATED:SHOP_PHOTOS:END -->/, shopBlock);
   fs.writeFileSync(indexPath, indexHtml, "utf8");
 
   const urls = [{ loc: `${SITE_URL}/`, changefreq: "weekly", priority: "1.0" }];

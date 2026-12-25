@@ -31,6 +31,7 @@
 
 ## Official Profiles
 - **Justdial:** https://www.justdial.com/Patna/SAHU-Hardware-CO-Opposite-Bihar-Hindi-Sahitya-Sammelan-Kadamkuan/0612P612STD448_BZDET
+- **Facebook:** https://www.facebook.com/profile.php?id=61597962903167&locale=en_US
 - **LinkedIn:** https://www.linkedin.com/company/sahu-hardware-co/
 - **HouseGyan:** https://www.housegyan.com/store/paint-coating/patna/sahu-hardware-and-co/26790
 - **Full Reference & Q&A:** https://sahuhardwareco.github.io/website/llms-full.txt
