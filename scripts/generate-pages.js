@@ -7,7 +7,7 @@ const { SAHU_CONFIG, SAHU_AWARDS, SAHU_BRANDS, SAHU_DEPARTMENTS, SAHU_PRODUCTS, 
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = SAHU_CONFIG.siteUrl;
-const TODAY = "2026-12-25";
+const TODAY = new Date().toISOString().slice(0, 10);
 
 const ICONS = {
   paint: '<path d="M19 3H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/><path d="M10 11v4a2 2 0 0 0 2 2h0v4"/>',
@@ -204,17 +204,17 @@ ${jsonLdScripts}
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="${prefix}index.html" class="brand-lockup" aria-label="Sahu Hardware & Co. Home">
+      <a href="${prefix}" class="brand-lockup" aria-label="Sahu Hardware & Co. Home">
         <img src="${prefix}assets/logo-icon.svg" alt="Sahu Hardware & Co. icon" class="brand-mark" width="38" height="38">
         <span class="header-scroll-brand is-visible-subpage" data-i18n="brand_name">SAHU HARDWARE &amp; CO.</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="${prefix}index.html" data-i18n="nav_home">Home</a>
-        <a href="${prefix}index.html#awards" data-i18n="nav_awards">Awards</a>
-        <a href="${prefix}index.html#products" data-i18n="nav_products">Paints</a>
-        <a href="${prefix}index.html#brands" data-i18n="nav_brands">Brands</a>
-        <a href="${prefix}index.html#contact" data-i18n="nav_contact">Visit Us</a>
+        <a href="${prefix}" data-i18n="nav_home">Home</a>
+        <a href="${prefix}#awards" data-i18n="nav_awards">Awards</a>
+        <a href="${prefix}#products" data-i18n="nav_products">Paints</a>
+        <a href="${prefix}#brands" data-i18n="nav_brands">Brands</a>
+        <a href="${prefix}#contact" data-i18n="nav_contact">Visit Us</a>
       </nav>
 
       <div class="header-actions">
@@ -252,7 +252,9 @@ ${bodyHtml}
       <div class="footer-col">
         <h3 data-i18n="footer_contact">Contact &amp; Profiles</h3>
         <ul>
+          <li>Sahu Hardware &amp; Co., Opposite Bihar Hindi Sahitya Sammelan, Main Road, Kadamkuan, Patna 800003</li>
           <li><a href="tel:+918340652336">+91 8340652336</a></li>
+          <li>Mon-Sat 9:00 AM - 9:00 PM, Sun 9:00 AM - 7:00 PM</li>
           <li>GSTIN: 10AIMPK4019M1ZB</li>
           <li>
             <a href="${SAHU_CONFIG.facebookUrl}" target="_blank" rel="noopener noreferrer" class="social-link-row">
@@ -278,15 +280,15 @@ ${bodyHtml}
   </footer>
 
   <nav class="mobile-dock" aria-label="Mobile quick actions">
-    <a href="${prefix}index.html" class="dock-item" data-dock="home">
+    <a href="${prefix}" class="dock-item" data-dock="home">
       <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span data-i18n="dock_home">Home</span>
     </a>
-    <a href="${prefix}index.html#products" class="dock-item is-active" data-dock="products">
+    <a href="${prefix}#products" class="dock-item is-active" data-dock="products">
       <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
       <span data-i18n="dock_products">Paints</span>
     </a>
-    <a href="${prefix}index.html#search-box" class="dock-item" data-dock="search">
+    <a href="${prefix}#search-box" class="dock-item" data-dock="search">
       <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <span data-i18n="dock_search">Search</span>
     </a>
@@ -352,7 +354,7 @@ ${matchingProducts.map((p) => renderProductCard(p, deptById, prefix)).join("\n")
   const bodyHtml = `    <section class="subpage-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="${prefix}index.html">Home</a>
+          <a href="${prefix}">Home</a>
           <span aria-hidden="true">/</span>
           <span>${esc(d.name_en)}</span>
         </nav>
@@ -396,7 +398,7 @@ ${matchingProducts.map((p) => renderProductCard(p, deptById, prefix)).join("\n")
       <div class="container">
         <div class="contact-panel">
           <h2 data-i18n="sub_order_h2">Order or Confirm Availability</h2>
-          <p class="section-sub">Visit SAHU HARDWARE &amp; CO., Opposite Bihar Hindi Sahitya Sammelan, Main Road, Kadamkuan, Patna 800003 (9:00 AM - 9:00 PM) or call/WhatsApp +91 ${SAHU_CONFIG.phoneDisplay}.</p>
+          <p class="section-sub">Visit Sahu Hardware &amp; Co., Opposite Bihar Hindi Sahitya Sammelan, Main Road, Kadamkuan, Patna 800003 (Mon-Sat 9:00 AM - 9:00 PM, Sun 9:00 AM - 7:00 PM) or call/WhatsApp +91 ${SAHU_CONFIG.phoneDisplay}.</p>
           ${relatedLinks ? `<div class="brand-strip" style="margin-top:16px">${relatedLinks}</div>` : ""}
         </div>
       </div>
@@ -437,7 +439,8 @@ function generateProductPage(p, deptById) {
     category: d.name_en,
     description: p.description_en,
     image: [`${SITE_URL}/assets/og-image.jpg`],
-    url: canonical
+    url: canonical,
+    seller: { "@id": `${SITE_URL}/#business` }
   };
 
   const jsonLdScripts = `  <script type="application/ld+json">\n${JSON.stringify(breadcrumbLd, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(productLd, null, 2)}\n  </script>`;
@@ -459,7 +462,7 @@ ${related.map((rp) => renderProductCard(rp, deptById, prefix)).join("\n")}
   const bodyHtml = `    <section class="subpage-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="${prefix}index.html">Home</a>
+          <a href="${prefix}">Home</a>
           <span aria-hidden="true">/</span>
           <a href="${prefix}categories/${d.slug}/">${esc(d.name_en)}</a>
           <span aria-hidden="true">/</span>
@@ -496,7 +499,7 @@ ${related.map((rp) => renderProductCard(rp, deptById, prefix)).join("\n")}
           <ul class="detail-list">
             ${(p.applications_en || [p.use_en]).map((a) => `<li>${esc(a)}</li>`).join("\n            ")}
           </ul>
-          <p class="detail-note">Actual suitability and specifications should follow the manufacturer's instructions. Contact SAHU HARDWARE &amp; CO. (9:00 AM - 9:00 PM) to confirm shade and stock.</p>
+          <p class="detail-note">Actual suitability and specifications should follow the manufacturer's instructions. Contact Sahu Hardware &amp; Co. (Mon-Sat 9:00 AM - 9:00 PM, Sun 9:00 AM - 7:00 PM) to confirm shade and stock.</p>
         </article>
       </div>
     </section>
